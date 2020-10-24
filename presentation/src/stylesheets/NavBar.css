@@ -1,0 +1,98 @@
+/*nav is the entire navigation bar. */
+nav {
+    width: 10%; /*It takes up 10 percent of the container's width it is in. In this case, the entire screen. */
+    height: 100%; /*It takes up 100 percent of the container's height.*/
+    display: flex; /*Relies on flex to arrange each item inside the nav */
+    flex-direction: column; /*Stack each element vertically*/
+    position: fixed; /*Will stay in place, even during a page scroll*/
+    background-color: white;
+}
+/*All items inside a nav with class "NavLink". Represents the five links in the Navigation bar (the login is a button
+and needs separate styling to work) */
+nav .NavLink {
+    font-size: 130%;
+    text-decoration: none; /*Removes the styling a Link typically has */
+    color: #242424; /*color prop refers to color of the text */
+    height: 16.67%; /*1/6th of the Navbar's (and also the screen's) height*/
+    border : none;
+    padding: 0em;
+    position: relative; /*Ensures that the content of each navigation link is relative to each other and the navbar itself.
+    Required to override the "fixed" value of the parent nav. */
+}
+/*Selects all paragraph items inside any item with the classname of "NavLink" that is inside the nav.
+I add this section to center the text label of each link. */
+nav .NavLink p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/*The next ten sections allow me to set the color of each link block in the navigation bar. The "hover"
+option allows me to change the color when the mouse is hovering over that option */
+nav .Home {
+  background-color: #379CA0;
+}
+
+nav .Home:hover {
+  background-color: #2E8B8E;
+}
+
+nav .Repairs {
+  background-color: #41A88B;
+}
+
+nav .Repairs:hover {
+  background-color: #399A7F;
+}
+
+nav .PM {
+  background-color: #69B47E;
+}
+
+nav .PM:hover {
+  background:  #5BB075;
+}
+
+nav .Equipment {
+  background-color: #F49149;
+}
+
+nav .Equipment:hover {
+  background-color: #F38739;
+}
+
+nav .Users {
+  background-color: #F36E41;
+}
+
+nav .Users:hover {
+  background-color: #F26131;
+}
+
+/*Removes the default styling a button has to match the five navlinks */
+nav button{
+  font-size : 130%;
+  font-family : inherit;
+  border : none;
+  padding : 0em;
+  color : #242424;
+  background-color:  #EF513C;
+  height: 16.67%;
+}
+
+nav button:hover {
+  background-color: #EE422C;
+}
+
+/*Used to handle mobile devices, will need a lot of work still. */
+@media all and (max-width: 600px){
+    .nav{
+      flex-direction: column; 
+    }
+    nav .NavLink{
+      text-align: center;
+      border-top: 1px solid;
+      width: 100vw;
+      height: 50px;
+    }
+}

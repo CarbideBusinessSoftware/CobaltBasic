@@ -1,0 +1,70 @@
+import React, {useState, useEffect} from 'react';
+import "../../stylesheets/PriorityWigit.css";
+import {ListGroup, ListGroupItem, CardHeader, CardBody} from 'reactstrap';
+import {displayDate} from "../../config/dateDisplay";
+
+function PriorityWigit({type}) {
+  const [priorities, setPriorities] = useState([]);
+
+  useEffect(() => {
+    getPriorityItems();
+  }, []);
+
+  const getPriorityItems = () => {
+    let requestType = type === "Repairs" ? "repairs" : "maintenance";
+    fetch(`${process.env.REACT_APP_API_URL}/api/${requestType}`)
+    .then(response => response.json()).then(pri => setPriorities(pri));
+  }
+
+  let displayPriority;
+  if(type === "Repairs") {
+    displayPriority = priorities.sort((a, b) => b.Priority - a.Priority).map((action, index) => {
+      if(index < 3) {
+        let date = `Date Submitted: ${displayDate(action.Date_Submitted)}`;
+        let work = `${action.Machine_ID}: ${action.Problem}` 
+        return (
+          <ListGroupItem key={action._id}>
+            <ul>
+              <li>{work}</li>
+              <li>{date}</li>
+            </ul>
+          </ListGroupItem>
+        );
+      } else {
+        return null;
+      }
+    });
+  } else {
+    displayPriority = priorities.sort((a, b) => a.Date_Scheduled - b.Date_Scheduled).map((action, index) => {
+      if(index < 3) {
+        let date = `Scheduled for ${displayDate(action.Date_Scheduled)}`;
+        let work = `${action.Machine_ID}: ${action.PM_Items}`;
+        return (
+          <ListGroupItem key={action._id}>
+            <ul>
+              <li>{work}</li>
+              <li>{date}</li>
+            </ul>
+          </ListGroupItem>
+        );
+      } else {
+        return null;
+      }
+    });
+  }
+
+  return (
+    <div className="Priority">
+        <CardHeader>
+          {type}: {priorities.length} Items
+        </CardHeader>
+        <CardBody>
+          <ListGroup>
+            {displayPriority}
+          </ListGroup>
+        </CardBody>
+    </div>
+  );
+}
+
+export default PriorityWigit;
