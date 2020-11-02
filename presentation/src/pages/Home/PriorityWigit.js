@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
 import "../../stylesheets/PriorityWigit.css";
 import {ListGroup, ListGroupItem, CardHeader, CardBody} from 'reactstrap';
 import {displayDate} from "../../config/dateDisplay";
@@ -6,15 +6,15 @@ import {displayDate} from "../../config/dateDisplay";
 function PriorityWigit({type}) {
   const [priorities, setPriorities] = useState([]);
 
-  useEffect(() => {
-    getPriorityItems();
-  }, []);
-
-  const getPriorityItems = () => {
+  const getPriorityItems = useCallback(() => {
     let requestType = type === "Repairs" ? "repairs" : "maintenance";
     fetch(`${process.env.REACT_APP_API_URL}/api/${requestType}`)
     .then(response => response.json()).then(pri => setPriorities(pri));
-  }
+  }, [type]);
+
+  useEffect(() => {
+    getPriorityItems();
+  }, [getPriorityItems]);
 
   let displayPriority;
   if(type === "Repairs") {
