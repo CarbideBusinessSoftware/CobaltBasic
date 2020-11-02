@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useCallback, useState} from "react";
 import {Modal, ModalHeader, ModalBody, Button, ListGroup, ListGroupItem} from "reactstrap";
 import {displayDate} from "../../config/dateDisplay";
 
@@ -8,11 +8,7 @@ function ViewHistory({equipmentItem}) {
     const [modal, setModal] = useState(false);
     const toggle = () => setModal(!modal);
 
-    useEffect(() => {
-        getHistoryItem();
-    }, []);
-
-    const getHistoryItem = () => {
+    const getHistoryItem = useCallback(() => {
         fetch(`${process.env.REACT_APP_API_URL}/api/history/${equipmentItem._id}`)
         .then(response => response.json()).then(historyItem => {
             console.log(historyItem[0]);
@@ -21,7 +17,12 @@ function ViewHistory({equipmentItem}) {
                 setPMHistory(historyItem[0].PM_History);
             }   
         });
-    }
+    }, [equipmentItem]);
+
+    useEffect(() => {
+        getHistoryItem();
+    }, [getHistoryItem]);
+
     let displayRepairsHistory;
 
     if(repairsHistory) {
