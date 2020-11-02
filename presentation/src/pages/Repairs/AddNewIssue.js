@@ -8,7 +8,6 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
     const [priority, setPriority] = useState(1);
     const [modal, setModal] = useState(false);
     const [spinner, setSpinner] = useState(false);
-    const [radio, setRadio] = useState("low");
     const toggle = () => setModal(!modal);
 
     const closeForm = () => {

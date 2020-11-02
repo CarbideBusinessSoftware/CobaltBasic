@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Table, Modal, ModalHeader, ModalBody, Button, ListGroup, ListGroupItem} from 'reactstrap';
+import {Modal, ModalHeader, ModalBody, Button, ListGroup, ListGroupItem} from 'reactstrap';
 
 function ViewTasks({PMSet}) {
     const [modal, setModal] = useState(false);

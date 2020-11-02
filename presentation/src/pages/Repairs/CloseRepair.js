@@ -10,7 +10,6 @@ import {Button, Modal, ModalHeader, ModalBody, Input, Form, FormGroup} from 'rea
 function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }) {
     const [report, setReport] = useState("");
     const [modal, setModal] = useState(false);
-    const [history, setHistory] = useState([]);
     const toggle = () => setModal(!modal);
 
     //This function is run when the submit button inside the modal is pressed
@@ -19,8 +18,7 @@ function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }
         //First we need to fetch the full history so we can edit the equipment's history
         fetch(`${process.env.REACT_APP_API_URL}/api/history`) 
         .then(response => response.json()).then(res => {
-            setHistory(res);
-            let equipmentItem = equipment.find(element => element._id == repair.Equipment_ID); // Find the equipment item repaired
+            let equipmentItem = equipment.find(element => element._id === repair.Equipment_ID); // Find the equipment item repaired
             let containsItem;
             res.forEach((item, index) => {   //captures the equipment data we need to update history
                 if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found

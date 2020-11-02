@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {Card, CardDeck, Row, Col} from 'reactstrap';
+import React from 'react';
+import {Card, CardDeck} from 'reactstrap';
 import UsersTable from './UsersTable';
 import AddNewUser from './AddNewUser';
 import SingleUser from './SingleUser';

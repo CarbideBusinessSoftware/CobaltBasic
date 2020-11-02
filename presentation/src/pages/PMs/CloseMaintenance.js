@@ -8,7 +8,6 @@ function CloseMaintenance({request, prevent, setPrevent, listLength, equipment})
     const [checkAllBoxes, setAllBoxes] = useState(false);
     const [modal, setModal] = useState(false);
     const [alert, setAlert] = useState(false);
-    const [history, setHistory] = useState([]);
     const toggle = () => setModal(!modal);
     const onDismiss = () => setAlert(false);
 
@@ -24,8 +23,7 @@ function CloseMaintenance({request, prevent, setPrevent, listLength, equipment})
             setAlert(false);
             fetch(`${process.env.REACT_APP_API_URL}/api/history`)
             .then(response => response.json()).then(res => {
-                setHistory(res);
-                let equipmentItem = equipment.find(element => element.Machine_ID == request.Machine_ID); // Find the equipment item checked off
+                let equipmentItem = equipment.find(element => element.Machine_ID === request.Machine_ID); // Find the equipment item checked off
                 let containsItem;
                 res.forEach((item, index) => {   //captures the equipment data we need to update history
                     if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found

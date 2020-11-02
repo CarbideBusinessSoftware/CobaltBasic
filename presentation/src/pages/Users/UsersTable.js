@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {Table} from 'reactstrap';
 import UpdateUserPassword from './UpdateUserPassword';
 import UpdateAuthority from './UpdateAuthority';

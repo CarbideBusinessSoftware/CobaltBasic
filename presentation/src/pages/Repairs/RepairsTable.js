@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import {Table, Button} from "reactstrap";
 import EditIssue from "./EditIssue";
 import CloseRepair from "./CloseRepair";

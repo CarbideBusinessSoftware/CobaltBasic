@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import PriorityWigit from './PriorityWigit';
 import {Card, CardDeck} from 'reactstrap';
 import AddNewEquipment from "../Equipment/AddNewEquipment";
