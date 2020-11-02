@@ -14,10 +14,17 @@ function EditMaintenance({equipment, maintain, prevent, setPrevent}) {
 
     const handleEdit = (event) => {
         event.preventDefault();
+        let Equipment_ID;
+        equipment.forEach((item, index) => {
+            if(item.Machine_ID === machineID) {
+                Equipment_ID = item._id;
+            }
+        });
         let tempArray = !Array.isArray(PMItems) ? PMItems.split("\n") : PMItems;
         let tempNum = typeof frequency === typeof "a string" ? parseInt(frequency) : frequency;
         const editedRequest = {
-            Machine_ID : machineID, 
+            Machine_ID : machineID,
+            Equipment_ID, 
             Date_Scheduled : (new Date(date)).setDate(new Date(date).getDate() + 1), 
             PM_Frequency : tempNum,
             PM_Items : tempArray

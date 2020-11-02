@@ -14,11 +14,21 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
     const handleEdit = (event) => {
         event.preventDefault();
         setSpinner(true);
+        let equipPriority;
+        let Equipment_ID;
+        equipment.forEach((item, index) => {
+            if(item.Machine_ID === machineID) {
+                equipPriority = item.Priority;
+                Equipment_ID = item._id;
+            }
+        });
         const editedRequest = {
-            Machine_ID : machineID, 
+            Machine_ID : machineID,
+            Equipment_ID, 
             Problem : problem,
             Submitter : submitter,
-            Priority : priority + issue.Machine_Priority
+            Machine_Priority : equipPriority,
+            Priority : priority + equipPriority,
         }
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${issue._id}`, {
             method : 'PATCH',
