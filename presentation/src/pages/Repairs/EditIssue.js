@@ -2,27 +2,36 @@ import React, {useState} from "react";
 import {Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button, Spinner} from "reactstrap";
 import DeleteRepair from './DeleteRepair';
 
+/* functional component EditIssue 
+*param equipment: an array of all equipment items.
+*param issue: the repair to edit.
+*param repairs: an array of all repairs.
+*param setRepairs: a useState function to edit the repairs param.
+*param currentRepair: the repair that is currently displayed in the progress bar. Allows edit to be reflected in progress bar.
+*param setCurrentRepair: a useState function to edit the currentRepair parameter.
+*returns a button that opens a modal form to edit a specific repair.
+*/
 function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCurrentRepair}) {
     const [machineID, setID] = useState(issue.Machine_ID);
     const [problem, setProblem] = useState(issue.Problem);
     const [submitter, setSubmitter] = useState(issue.Submitter);
-    const [priority, setPriority] = useState(issue.Priority - issue.Machine_Priority);
-    const [modal, setModal] = useState(false);
-    const [spinner, setSpinner] = useState(false);
-    const toggle = () => setModal(!modal);
-
+    const [priority, setPriority] = useState(issue.Priority - issue.Machine_Priority);  //Need to capture original repair severity
+    const [modal, setModal] = useState(false);  //Controls when the modal is opened or closed
+    const [spinner, setSpinner] = useState(false);  //Controls when the spinning animation is displayed
+    const toggle = () => setModal(!modal);      //Allows us to pass setModal to the Modal reactstrap component
+    //Handles completion of modal form to edit repair
     const handleEdit = (event) => {
-        event.preventDefault();
-        setSpinner(true);
+        event.preventDefault(); //Prevents button default action when clicked.
+        setSpinner(true);       //Turn on spinner animation
         let equipPriority;
         let Equipment_ID;
-        equipment.forEach((item, index) => {
-            if(item.Machine_ID === machineID) {
+        equipment.forEach((item, index) => {    //Searches equipment array to get up-to-date equipment priority and id
+            if(item.Machine_ID === machineID) { //This is critical if the user edits the equipment item the repair should be for.
                 equipPriority = item.Priority;
                 Equipment_ID = item._id;
             }
         });
-        const editedRequest = {
+        const editedRequest = {     //JSON object to send to server for edit request
             Machine_ID : machineID,
             Equipment_ID, 
             Problem : problem,
@@ -33,31 +42,31 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${issue._id}`, {
             method : 'PATCH',
             headers : {'Content-Type' : 'application/json'},
-            body: JSON.stringify(editedRequest)
+            body: JSON.stringify(editedRequest) //Stringify the JSON object request
         }).then(response => response.json()).then(res => {
-            let repairsCopy = [...repairs];
+            let repairsCopy = [...repairs]; //Copy the repairs array
             repairsCopy.forEach((item, index) => {
-                if(item._id === res.modifiedItem._id) {
-                    repairsCopy[index] = res.modifiedItem;
+                if(item._id === res.modifiedItem._id) { //Search for the changed repair
+                    repairsCopy[index] = res.modifiedItem;  //Update the value for the changed repair
                 }
             });
-            setRepairs(repairsCopy);
+            setRepairs(repairsCopy);    //Update the repairs array using the adjusted copy. Frontend now matches backend.
             if(currentRepair) {
                 if(currentRepair._id === issue._id) {
-                    setCurrentRepair(res.modifiedItem);
+                    setCurrentRepair(res.modifiedItem); //if updates bar is looking at edited item, update to reflect changes.
                 }
             }
-            setSpinner(false);
-        }).then(() => toggle());
+            setSpinner(false);  //End spinner animation
+        }).then(() => toggle());    //Close Modal
     }
 
-    const displayEquipmentOptions = equipment.map((item, index) => {
+    const displayEquipmentOptions = equipment.map((item, index) => {    //Generates each option in the drop down menu for equipment item needing repair.
         return (
             <option key = {index} value = {item.Machine_ID}>{item.Machine_ID}</option>
         )
     });
 
-    let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;
+    let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;   //If spinner is true, display a spinner. If false, display nothing.
 
     return (
         <div className = "editrepair">
@@ -99,7 +108,7 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
                         </FormGroup>
                     </FormGroup>
                     <FormGroup><Button color = "primary" type = "submit" block>Edit Repair Request</Button></FormGroup>
-                    <FormGroup><DeleteRepair repair = {issue} repairs = {repairs} setRepairs = {setRepairs} toggle = {toggle}/></FormGroup>
+                    <FormGroup><DeleteRepair repair = {issue} setCurrentRepair = {setCurrentRepair} repairs = {repairs} setRepairs = {setRepairs} toggle = {toggle}/></FormGroup>
                     <FormGroup>{displaySpinner}</FormGroup>
                 </Form></ModalBody>
             </Modal>
