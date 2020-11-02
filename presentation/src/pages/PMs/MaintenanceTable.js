@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {useCallback, useEffect} from "react";
 import {Table} from "reactstrap";
 import EditMaintenance from "./EditMaintenance";
 import {displayDate} from '../../config/dateDisplay';
@@ -7,11 +7,7 @@ import CloseMaintenance from "./CloseMaintenance";
 import SortTable from "../../SortTable";
 
 function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
-    useEffect(() => {
-        getMaintenance();
-    }, []);
-
-    const getMaintenance = () => {
+    const getMaintenance = useCallback(() => {
         fetch(`${process.env.REACT_APP_API_URL}/api/maintenance`)
         .then(response => response.json()).then(maintenance => {
             let sortedMaintenance = maintenance.sort((a, b) => {
@@ -19,7 +15,11 @@ function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
             });
             setPrevent(sortedMaintenance)
         });
-    }
+    },[setPrevent]);
+
+    useEffect(() => {
+        getMaintenance();
+    }, [getMaintenance]);
 
     const displayTableData = prevent.map((action, index) => {
         let displayFrequency = (action.PM_Frequency === 7) ? "Weekly"
