@@ -6,7 +6,7 @@ const url = process.env.ATLAS_CONNECTION;
 const settings = {useUnifiedTopology: true};
 
 //Database and Collection Names
-const dbName = 'carbide_business_solutions';
+const dbName = process.env.DATABASE_NAME;
 const colName = 'preventative_maintenance';
 
 //READ functions
