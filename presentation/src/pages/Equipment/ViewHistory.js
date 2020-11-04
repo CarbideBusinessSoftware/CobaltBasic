@@ -8,7 +8,7 @@ function ViewHistory({equipmentItem}) {
     const [modal, setModal] = useState(false);
     const toggle = () => setModal(!modal);
 
-    const getHistoryItem = useCallback(() => {
+    const getHistoryItem = () => {
         fetch(`${process.env.REACT_APP_API_URL}/api/history/${equipmentItem._id}`)
         .then(response => response.json()).then(historyItem => {
             console.log(historyItem[0]);
@@ -17,11 +17,12 @@ function ViewHistory({equipmentItem}) {
                 setPMHistory(historyItem[0].PM_History);
             }   
         });
-    }, [equipmentItem]);
-
-    useEffect(() => {
+    };
+    
+    const handleClick = () => {
+        toggle();
         getHistoryItem();
-    }, [getHistoryItem]);
+    }
 
     let displayRepairsHistory;
 
@@ -44,7 +45,7 @@ function ViewHistory({equipmentItem}) {
 
     return (
         <>
-            <Button onClick = {toggle}>View History</Button>
+            <Button onClick = {handleClick}>View History</Button>
             <Modal isOpen = {modal} toggle = {toggle}>
                 <ModalHeader toggle = {toggle}>History of {equipmentItem.Machine_ID}</ModalHeader>
                 <ModalBody>
