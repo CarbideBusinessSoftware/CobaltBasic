@@ -29,7 +29,11 @@ function ViewHistory({equipmentItem}) {
     if(repairsHistory) {
         displayRepairsHistory = repairsHistory.map((item, index) => {
             return (
-                <ListGroupItem key = {index}>{item.Problem} Occurred on {displayDate(item.Report_Date)}. Resolved by: {item.Desc}</ListGroupItem>
+                <ListGroupItem key = {index}>
+                    {displayDate(item.Report_Date)} 
+                    <div>Issue: {item.Problem}</div>
+                    <div>Resolved by: {item.Desc}</div>
+                </ListGroupItem>
             )
         });
     }
