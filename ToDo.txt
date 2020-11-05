@@ -15,3 +15,4 @@ New Funtions:
 Notes:
 	Started planning for the Parts Inventory Manager
 	QR codes for Assets / Parts
+	Start of a phone app?
