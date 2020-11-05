@@ -30,9 +30,15 @@ function CloseMaintenance({request, prevent, setPrevent, listLength, equipment})
                         containsItem = item;
                     } 
                 });
-                if(containsItem) {      //Prevents an attempt to write a history incase the Machine_ID isn't found
+                if(containsItem) {      //Prevents an attempt to write a history if the Machine_ID isn't found
                     let PM_History = containsItem.PM_History;
-                    PM_History.push(`PM completed for ${request.Machine_ID}:${request.PM_Frequency} days on ${displayDate(new Date())}`);
+                    let frequency = request.PM_Frequency === 1 ? "daily PM" : 
+                        request.PM_Frequency === 7 ? "weekly PM" : 
+                        request.PM_Frequency === 30 ? "monthly PM" :
+                        request.PM_Frequency === 180 ? "semi-annually PM" :
+                        request.PM_Frequency === 365 ? "yearly PM" :
+                        `PM with frequency of ${request.PM_Frequency} days`;
+                    PM_History.push(`${request.Machine_ID}'s ${frequency} completed on ${displayDate(new Date())}.`);
                     let addedHistory = {
                         PM_History
                     }   //edit the history of that equipment item
