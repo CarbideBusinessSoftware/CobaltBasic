@@ -20,11 +20,13 @@ function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }
         .then(response => response.json()).then(res => {
             let equipmentItem = equipment.find(element => element._id === repair.Equipment_ID); // Find the equipment item repaired
             let containsItem;
-            res.forEach((item, index) => {   //captures the equipment data we need to update history
-                if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found
-                    containsItem = item;
-                } 
-            });
+            if(equipmentItem) {
+                res.forEach((item, index) => {   //captures the equipment data we need to update history
+                    if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found
+                        containsItem = item;
+                    } 
+                });
+            }
             if(containsItem) {
                 let Repairs_History = containsItem.Repairs_History;
                 Repairs_History.push({  //edit the history of that equipment item
