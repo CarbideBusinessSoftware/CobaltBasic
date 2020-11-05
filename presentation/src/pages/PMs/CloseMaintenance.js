@@ -25,11 +25,13 @@ function CloseMaintenance({request, prevent, setPrevent, listLength, equipment})
             .then(response => response.json()).then(res => {
                 let equipmentItem = equipment.find(element => element.Machine_ID === request.Machine_ID); // Find the equipment item checked off
                 let containsItem;
-                res.forEach((item, index) => {   //captures the equipment data we need to update history
-                    if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found
-                        containsItem = item;
-                    } 
-                });
+                if(equipmentItem) { //If the right equipment item was found
+                    res.forEach((item, index) => {   //captures the equipment data we need to update history
+                        if(item.Equipment_ID === equipmentItem._id) {              //will be undefined (false) if the id is never found
+                            containsItem = item;
+                        } 
+                    });
+                }
                 if(containsItem) {      //Prevents an attempt to write a history if the Machine_ID isn't found
                     let PM_History = containsItem.PM_History;
                     let frequency = request.PM_Frequency === 1 ? "daily PM" : 
