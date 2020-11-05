@@ -1,0 +1,17 @@
+*- November 4th Update -*
+New Funtions:
+  Downtime tracking
+	
+	Work Orders
+		Photo Uploading
+		Notes on Photos
+		
+  Reporting
+		Basic functionality
+		exporting to CSV or PDF
+		
+  Email / Push Notifications
+	
+Notes:
+	Started planning for the Parts Inventory Manager
+	QR codes for Assets / Parts
