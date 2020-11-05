@@ -33,7 +33,7 @@ function ViewHistory({equipmentItem}) {
         displayRepairsHistory = repairsHistory.map((item, index) => {   //list it out
             return (
                 <ListGroupItem key = {index}>
-                    {displayDate(item.Report_Date)}
+                    <div>{displayDate(item.Report_Date)} - {displayDate(item.Completed_Date)}</div>
                     <div>Issue: {item.Problem}</div>
                     <div>Resolved by: {item.Desc}</div>
                 </ListGroupItem>

@@ -32,7 +32,8 @@ function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }
                 Repairs_History.push({  //edit the history of that equipment item
                     Problem : repair.Problem,
                     Desc : report,
-                    Report_Date : new Date()
+                    Report_Date : repair.Date_Submitted,
+                    Completed_Date : new Date()
                 });
                 let addedHistory = {
                     Repairs_History
