@@ -133,9 +133,56 @@ const updateContact = (id, item) => {
     return myPromise;
 }
 
+/* function updateContactValues: A Patch function. Old object will change in the values included in the
+request object. Best to use when you are adding or changing a single value in the contacts object.
+param id: A string representation of the Mongo ObjectID of the contact to edit
+param item: a JSON object with values to edit into the contact
+If successful, will change values of the contact object in the database and will return an object containing
+both a modified count*/
+const updateContactValues = (id, item) => {
+    const myPromise = new Promise((resolve, reject) => {    //uses promises. Resolve is success scenario, reject covers all failure scenarios
+        MongoClient.connect(url, settings, function(err, client) {  //connect to mongo database
+            if(err) {   //If the connection fails, let the service layer know
+                reject(err);
+            } else {    //Otherwise, proceed
+                console.log("Connected to DB for Update: Patch");
+                const db = client.db(dbName);   //access correct database
+                const collection = db.collection(colName);  //access correct collection
+                try {   //attempt to make a new object ID
+                    const _id = new ObjectID(id);
+                    collection.updateOne({_id}, {$set: {...item}}, function (err, data) {
+                        if(err) {   //If updateOne fails to work
+                            reject(err);    //Send the error message to the service layer
+                        } else {    //Create an object to send to the service layer
+                            let response = {modifiedCount : data.modifiedCount};    //grab the modified count
+                            if(data.result.n > 0) { //If an actual changed occured
+                                //We don't get the full modified object from updateOne so we need to use the find function to get it
+                                collection.find({_id}).toArray(function(err,docs) { 
+                                    if(err) {   //If we don't find it
+                                        reject(err);    //Let the service layer know
+                                    } else {    //Otherwise send them the response object after adding the changed object to it
+                                        response.modifiedItem = docs[0];
+                                        resolve(response);
+                                    }
+                                });
+                            } else {    //A validly structured, but incorrect ID was given.
+                                reject({error : "ID not found, no changes made"});
+                            }
+                        }
+                    });
+                } catch(err) {  //If the ID was invalid
+                    reject({error : "ID has to be in ObjectID format"});
+                }
+            }
+        });
+    });
+    return myPromise;
+}
+
 module.exports = {
     getContacts,
     getContactById,
     addContact,
-    updateContact
+    updateContact,
+    updateContactValues
 }
