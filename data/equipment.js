@@ -127,7 +127,7 @@ const updateEquipment = (id, item) => {
                         trimmedResult.modifiedCount = result.modifiedCount; //Catch the count of how many items were replaced, should be one
                         trimmedResult.modifiedItem._id = id;    //Add the same MongoDB to the newly changed equipment item
                         resolve(trimmedResult); //Return the descriptive item
-                        client.close;
+                        client.close();
                     }
                 });
             }
