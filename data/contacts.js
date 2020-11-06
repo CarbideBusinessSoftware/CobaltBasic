@@ -13,10 +13,10 @@ const settings = {useUnifiedTopology: true};
 const dbName = process.env.DATABASE_NAME;
 const colName = 'contacts';
 
-//READ functions
-/* Function getEquipment
-Uses the MongoDB API to access the equipment collection.
-Returns an array of equipment objects if successful, an error message otherwise*/
+//READ functions. Allows us to view the content of the Contacts collection.
+/* Function getContacts
+Uses the MongoDB API to access the contact collection.
+Returns an array of contact objects if successful, an error message otherwise*/
 const getContacts = () => {
     const myPromise = new Promise((resolve, reject) => {    //Utilizes a promise
         MongoClient.connect(url, settings, function(err, client) {  //Connecting to the database
@@ -41,6 +41,62 @@ const getContacts = () => {
     return myPromise;   //returns the resolve or reject of the promise depending on success or failure
 }
 
+/* Function getContactById
+Uses the MongoDB API to access a single contact object by its MongoDB ID*/
+const getContactById = (id) => {
+    const myPromise = new Promise((resolve, reject) => {    //Uses a promise to allow asynchrous behavior
+        MongoClient.connect(url,settings, async function(err, client) { //Connect to the database
+            if(err) {   //if the connection fails
+                reject(err);    //return the error message to server API
+            } else {
+                console.log("Connected to DB for contacts read");
+                const db = client.db(dbName);   //Access right database
+                const collection = db.collection(colName);  //Access right collection
+                try {
+                    const _id = new ObjectID(id);
+                    const result = await collection.findOne({_id}); //Use MongoDB findOne function 
+                    if(result) {    //If found
+                        resolve(result);    //Return the found contact object
+                    } else {    //If not found
+                        reject({error: "ID not found in database"});    //Return error message
+                    }
+                    client.close(); //End the connection to the database
+                } catch(err) {  //In case the id given does not match Mongo ObjectID format
+                    reject({error: "ID must be in ObjectID format"});
+                }
+            }
+        });
+    });
+    return myPromise;
+}
+
+const addContact = (contact) => {
+    const myPromise = new Promise((resolve, reject) => {
+        MongoClient.connect(url, settings, async function(err, client) {
+            if(err) {
+                reject(err);
+            } else {
+                console.log("Connected to DB for contacts post");
+                const db = client.db(dbName);   //Access right database
+                const collection = db.collection(colName);  //Access right collection
+                collection.insertOne(contact, (err, result) => {
+                    if(err) {
+                        reject(err);
+                    } else {
+                        let response = {insertedCount : result.insertedCount};
+                        response.insertedItem = result.ops[0];
+                        resolve(response);
+                        client.close();
+                    }
+                });
+            }
+        });
+    });
+    return myPromise;
+}
+
 module.exports = {
-    getContacts
+    getContacts,
+    getContactById,
+    addContact
 }
