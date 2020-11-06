@@ -1,7 +1,7 @@
 const express = require('express'); //Using express to create our server
 const router = express.Router();    //Using express routers to get all functionality accessible to frontend
 //Data Access Layer functions for Reading, Creating, Updating, and Deleting contacts
-const {getContacts, getContactById, addContact} = require('../../data/contacts');
+const {getContacts, getContactById, addContact, updateContact} = require('../../data/contacts');
 
 //Get routers: allows us to read/get contacts
 //Get all contacts in an array
@@ -39,6 +39,20 @@ router.post('/', async function(req,res) {  //req will have a body that contains
         } else {    //If the error was caused by bad code
             console.log(err);   //Print out the full error message to the server's log
             res.status(500).send("Internal server issue, check the server console");    //Notify the frontend to check the servers log for details on the error.
+        }
+    }
+});
+//Put router: Used to fully replace a contact object with another contact object. Great when we need to drastically change the contact object structure
+router.put('/:id', async function(req, res) {
+    try {
+        const updatedContact = await updateContact(req.params.id, req.body);   //Use Data Access Layer function updatedContact
+        res.send(updatedContact);   //Send result object to frontend
+    } catch(err) {  //If something went wrong
+        if(err.error) { //Was it a bad request?
+            res.status(400).send(err);  //Send a descriptive error of why the request was bad (either bad id or object)
+        } else {    //Did something go wrong the the server
+            console.log(err);   //Print out complex error message on Server console
+            res.status(500).send("Internal server issue, check server logs for details");   //Give brief error message telling frontend to check detailed message on backend.
         }
     }
 });
