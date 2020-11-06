@@ -179,10 +179,48 @@ const updateContactValues = (id, item) => {
     return myPromise;
 }
 
+/* function deleteContact
+param id: a string representation of the MongoDB ObjectID for the contact to be removed from the database
+If successful, removes the contact object from the database and returns an object that contains both
+a deletedItems count of 1 and a copy of the deleted contact*/
+const deleteContact = (id) => {
+    const myPromise = new Promise((resolve, reject) => {    //uses a promise
+        MongoClient.connect(url, settings, function(err, client) {  //connect to mongodb server
+            if(err) {   //if the connection fails
+                reject(err);    //let the service layer know
+            } else {    //If the connection is successful
+                console.log("Connected to DB for contact DELETE");
+                const db = client.db(dbName);   //connect into actual database
+                const collection = db.collection(colName);  //connection to correct contact collection
+                try {   //Attempt to delete the contact object
+                    const _id = new ObjectID(id);   //convert id string into MongoDB ObjectID
+                    collection.findOneAndDelete({_id}, function(err, data) {    //Use MongoDB findOneAndDelete function
+                        if(err) {   //If the function failed
+                            reject(err);    //Let the service layer know with an error message
+                        } else {    //Return an object that describes how many objects were deleted (1) and an inner object representing the removed contact
+                            if(data.lastErrorObject.n > 0) {    //If the ID was found
+                                let response = {"deletedItems" : 1};
+                                response.deletedItem = data.value;
+                                resolve(response);  //Send the server a successful message
+                            } else {    //If a validly structured ID that isn't in the database is given
+                                reject({error: "ID doesn't exist in database"});    //Notify the Service layer of the bad request
+                            }
+                        }
+                    });
+                } catch(err) {  //If the request id doesn't match Mongo's ObjectID format
+                    reject({error: "ID has to be in ObjectID format"}); //Let the service layer know
+                }
+            }
+        });
+    });
+    return myPromise;
+}
+
 module.exports = {
     getContacts,
     getContactById,
     addContact,
     updateContact,
-    updateContactValues
+    updateContactValues,
+    deleteContact
 }
