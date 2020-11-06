@@ -127,13 +127,13 @@ const updateEquipment = (id, item) => {
                         trimmedResult.modifiedCount = result.modifiedCount; //Catch the count of how many items were replaced, should be one
                         trimmedResult.modifiedItem._id = id;    //Add the same MongoDB to the newly changed equipment item
                         resolve(trimmedResult); //Return the descriptive item
-                        client.close();
+                        client.close(); //Close connection with the database
                     }
                 });
             }
         });
     });
-    return myPromise;
+    return myPromise;   //Return either the resolve senario or any of the reject senarios in a promise format
 }
 
 //UPDATE: Patch function
