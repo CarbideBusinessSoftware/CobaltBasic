@@ -6,6 +6,8 @@ function AddNewUser({users, setUsers}) {
     const [password, setPassword] = useState("");
     const [passwordConfirm, setConfirm] = useState("");
     const [priority, setPriority] = useState(0);
+    const [phone, setPhone] = useState("");
+    const [notification, setNotification] = useState(false);
     const [alert, setAlert] = useState(false);
     const [alert2, setAlert2] = useState(false);
     const [modal, setModal] = useState(false);
@@ -52,7 +54,9 @@ function AddNewUser({users, setUsers}) {
             const newUser = {
                 Username : username,
                 Password : password,
-                Priority : priority
+                Priority : priority,
+                Phone : phone,
+                Notifications : notification
             }
             fetch(`${process.env.REACT_APP_API_URL}/api/users/register`, {
                 method : "POST",
@@ -73,7 +77,7 @@ function AddNewUser({users, setUsers}) {
     return (
         <div>
             <Button color = "primary" onClick = {toggle} block>Add New User</Button>
-            <Modal isOpen = {modal} className = "modelform">
+            <Modal isOpen = {modal} className = "modelform" toggle = {toggle}>
                 <ModalHeader key = "addhead" toggle = {toggle}>Add New User</ModalHeader>
                 <ModalBody><Form onSubmit = {handleSubmit}>
                     <FormGroup>
@@ -91,18 +95,47 @@ function AddNewUser({users, setUsers}) {
                     </FormGroup>
                     <FormGroup>
                         <Label for = "passwordconfirm">Password Confirmation</Label>
-                        <Input type = "password" placeholder = "Password Confirmation" id = "password"
+                        <Input type = "password" placeholder = "Password Confirmation" id = "password-confirm"
                             value = {passwordConfirm} required onChange = {({target}) => setConfirm(target.value)}/>
                     </FormGroup>
                     <Alert color = "warning" isOpen = {alert} toggle = {onDismiss}>
                         Passwords need to match!
                     </Alert>
-                    <FormGroup tag = "fieldset"><Label>Admin Privileges</Label>
-                        <FormGroup check><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)}/>{' '}Yes</Label>
+                    <FormGroup>
+                        <Label for = "phone">Phone Number</Label>
+                        <Input type = "tel" placeholder = "Phone Number" id = "phone" value = {phone}
+                        pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" onChange = {({target}) => setPhone(target.value)}/>
+                    </FormGroup>
+                    <FormGroup tag = "fieldset"><Label>Text Notifications</Label>
+                        <FormGroup check>
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setNotification(true)} 
+                                    checked = {notification}/>
+                                Yes
+                            </Label>
                         </FormGroup>
-                        <FormGroup check><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(0)}/>{' '}No</Label>
+                        <FormGroup check>
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setNotification(false)} 
+                                    checked = {!notification}/>
+                                No
+                            </Label>
+                        </FormGroup>
+                    </FormGroup>
+                    <FormGroup tag = "fieldset"><Label>Admin Privileges</Label>
+                        <FormGroup check>
+                            <Label check>
+                                <Input type = "radio" name = "radio2" required onChange = {() => setPriority(1)} 
+                                    checked = {priority === 1}/>
+                                Yes
+                            </Label>
+                        </FormGroup>
+                        <FormGroup check>
+                            <Label check>
+                                <Input type = "radio" name = "radio2" required onChange = {() => setPriority(0)} 
+                                checked = {priority === 0}/>
+                                No
+                            </Label>
                         </FormGroup>
                     </FormGroup>
                     <FormGroup><Button color = "primary" type = "submit" block>Add User</Button></FormGroup>
