@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {getRepairsList, getRepairById, addRepairRequest, updateRepair, 
         updateRepairValues, deleteRepair} = require('../../data/repairs');
+const {notifyForRepair} = require('../../notifications/repairs');
 
 //Get routers
 router.get('/', async function(req, res) {
@@ -33,6 +34,7 @@ router.post('/', async function(req,res) {
     try {
         const newRequest = await addRepairRequest(req.body);
         res.send(newRequest);
+        notifyForRepair(req.body);
     } catch(err) {
         if(err.error) {
             res.status(400).send(err);
