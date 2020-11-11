@@ -19,7 +19,7 @@ function EquipmentTable({equipmentList, setEquipment, currentUser}) {
     });
 
     return (
-        <Table>
+        <Table hover>
             <thead><tr>
                 <th>Machine ID<SortTable data = {equipmentList} setData = {setEquipment} column = "Machine_ID"/></th>
                 <th>Serial Number<SortTable data = {equipmentList} setData = {setEquipment} column = "Serial_Number"/></th>
@@ -29,9 +29,6 @@ function EquipmentTable({equipmentList, setEquipment, currentUser}) {
                 <th>Priority<SortTable data = {equipmentList} setData = {setEquipment} column = "Priority"/></th>
                 <th>Location<SortTable data = {equipmentList} setData = {setEquipment} column = "Location"/></th>
                 <th>Company ID<SortTable data = {equipmentList} setData = {setEquipment} column = "Company_ID"/></th>
-                <th>View History</th>
-                <th>Edit Equipment</th>
-                <th>Delete Equipment</th>
             </tr></thead>
             <tbody>{displayTableData}</tbody>
         </Table>
