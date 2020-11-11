@@ -24,7 +24,7 @@ function RemoveEquipment({equipment, equipmentList, setEquipment}) {
         });                             //and causes a refresh of React components to occur.
     }
     return (
-        <Button color = "danger" onClick = {handleDelete} block>Delete</Button>
+        <Button className = "details-btn" color = "danger" onClick = {handleDelete}>Delete</Button>
     )
 }
 

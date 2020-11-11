@@ -52,7 +52,7 @@ function ViewHistory({equipmentItem}) {
 
     return (
         <>
-            <Button onClick = {handleClick}>View History</Button>
+            <Button className = "details-btn" onClick = {handleClick}>View History</Button>
             <Modal isOpen = {modal} toggle = {toggle}>
                 <ModalHeader toggle = {toggle}>History of {equipmentItem.Machine_ID}</ModalHeader>
                 <ModalBody>

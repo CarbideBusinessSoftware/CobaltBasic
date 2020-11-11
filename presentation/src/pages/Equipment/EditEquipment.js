@@ -41,7 +41,7 @@ function EditEquipment({equipment, equipmentList, setEquipment}) {
     }
     return (
     <div className = "editequipment">
-        <Button color = "primary" onClick = {toggle} block>Edit</Button>
+        <Button className = "details-btn" color = "primary" onClick = {toggle}>Edit</Button>
         <Modal isOpen = {modal} className = "modelform">
         <ModalHeader key = "addhead" toggle = {toggle}>Edit Equipment</ModalHeader>
                 <ModalBody><Form onSubmit = {handleEdit}>
