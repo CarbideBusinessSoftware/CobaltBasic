@@ -70,7 +70,7 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
 
     return (
         <div className = "editrepair">
-            <Button color = "primary" onClick = {toggle} block> Edit</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}> Edit</Button>
             <Modal isOpen = {modal} className = "modelform">
                 <ModalHeader key = "addhead" toggle = {toggle}>Edit Repair Request</ModalHeader>
                 <ModalBody><Form onSubmit = {handleEdit}>

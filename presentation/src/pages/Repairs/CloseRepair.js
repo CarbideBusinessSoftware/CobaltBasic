@@ -58,7 +58,7 @@ function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }
     }
     return (
         <>
-            <Button color = "danger" onClick = {toggle} block>Submit</Button>
+            <Button className = "details-btn" color = "danger" onClick = {toggle}>Submit</Button>
             <Modal isOpen = {modal}>
                 <ModalHeader toggle = {toggle}/>   {/*Included to add "X" close button at top */}
                 <ModalBody>
