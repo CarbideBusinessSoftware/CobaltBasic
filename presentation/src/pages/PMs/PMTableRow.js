@@ -10,22 +10,26 @@ function PMTableRow({action, equipment, prevent, setPrevent, currentUser}) {
 
     let details;
     if(viewDetails && (currentUser.Priority === 1 || currentUser.Priority === 0)) {
-        details = <td colSpan = "3">
-            <div className = "details">
-                <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>
-                <EditMaintenance key = {action._id} equipment = {equipment} maintain = {action} 
-                    prevent = {prevent} setPrevent = {setPrevent}/>
-                <CloseMaintenance key = {action._id} request = {action} prevent = {prevent} setPrevent = {setPrevent}
-                    listLength = {action.PM_Items.length} equipment = {equipment}/>
-            </div>
-        </td>
+        details = <tr>
+            <td colSpan = "3">
+                <div className = "details">
+                    <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>
+                    <EditMaintenance key = {action._id + "edit"} equipment = {equipment} maintain = {action} 
+                        prevent = {prevent} setPrevent = {setPrevent}/>
+                    <CloseMaintenance key = {action._id + "close"} request = {action} prevent = {prevent} setPrevent = {setPrevent}
+                        listLength = {action.PM_Items.length} equipment = {equipment}/>
+                </div>
+            </td>
+        </tr>
     } else if(viewDetails) {
-        details = <td colSpan = "3">
-            <div className = "details">
-                <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>
-                <div>Login to edit or close a PM</div>
-            </div>
-        </td>
+        details = <tr>
+            <td colSpan = "3">
+                <div className = "details">
+                    <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>
+                    <div>Login to edit or close a PM</div>
+                </div>
+            </td>
+        </tr>
     }
 
     let displayFrequency = (action.PM_Frequency === 7) ? "Weekly"

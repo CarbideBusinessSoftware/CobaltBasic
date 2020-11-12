@@ -20,7 +20,7 @@ function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
 
     const displayTableData = prevent.map((action, index) => {
         return (
-            <PMTableRow action = {action} equipment = {equipment} prevent = {prevent} 
+            <PMTableRow key = {index + "TableRow"} action = {action} equipment = {equipment} prevent = {prevent} 
                 setPrevent = {setPrevent} currentUser = {currentUser}/> 
         );
     });
