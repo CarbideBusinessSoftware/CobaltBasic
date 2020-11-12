@@ -13,16 +13,13 @@ function RepairsTable({equipment, repairs, setRepairs, currentUser, currentRepai
         )
     });
     return(
-        <Table>
+        <Table hover>
             <thead><tr>
-                <th>Select</th>
                 <th>ID<SortTable data = {repairs} setData = {setRepairs} column = "Machine_ID"/></th>
                 <th>Priority<SortTable data = {repairs} setData = {setRepairs} column = "Priority"/></th>
                 <th>Issues</th>
                 <th>Reported<SortTable data = {repairs} setData = {setRepairs} column = "Date_Submitted"/></th>
                 <th>User <SortTable data = {repairs} setData = {setRepairs} column = "Submitter"/></th>
-                <th>Edit</th>
-                <th>Submit</th>
             </tr></thead>
             <tbody className = "table-body">{displayTableData}</tbody>
         </Table>
