@@ -13,7 +13,7 @@ import EquipmentTableRow from "./EquipmentTableRow";
 function EquipmentTable({equipmentList, setEquipment, currentUser}) {
     const displayTableData = equipmentList.map((item, index) => {   //generates a table row for each equipment item.
         return (
-            <EquipmentTableRow equipment = {item} index = {index} equipmentList = {equipmentList} 
+            <EquipmentTableRow key = {index + "TableRow"} equipment = {item} index = {index} equipmentList = {equipmentList} 
                 setEquipment = {setEquipment} currentUser = {currentUser}/>
         );
     });
