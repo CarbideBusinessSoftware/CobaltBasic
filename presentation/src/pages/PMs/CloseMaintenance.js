@@ -114,7 +114,7 @@ function CloseMaintenance({request, prevent, setPrevent, listLength, equipment})
     
     return (
         <>
-            <Button color = "danger" onClick = {toggle} block>Close</Button>
+            <Button className = "details-btn" color = "danger" onClick = {toggle}>Close</Button>
             <Modal isOpen = {modal} toggle = {toggle}>
                 <ModalHeader toggle = {toggle}>Tasks for {request.Machine_ID}: {displayFrequency}</ModalHeader>
                 <ModalBody>

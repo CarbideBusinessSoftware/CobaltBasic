@@ -59,7 +59,7 @@ function EditMaintenance({equipment, maintain, prevent, setPrevent}) {
 
     return (
         <div className = "editmaintenance">
-            <Button color = "primary" onClick = {toggle} block> Edit</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}> Edit</Button>
             <Modal isOpen = {modal} className = "modelform">
                 <ModalHeader key = "addhead" toggle = {toggle}>Edit Maintenance Request</ModalHeader>
                 <ModalBody><Form onSubmit = {handleEdit}>

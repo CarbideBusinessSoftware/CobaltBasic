@@ -15,7 +15,7 @@ function ViewTasks({PMSet}) {
 
     return (
         <>
-            <Button color = "primary" onClick = {toggle}>View Tasks</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}>View Tasks</Button>
             <Modal isOpen = {modal} toggle = {toggle}>
                 <ModalHeader toggle = {toggle}>Tasks for {PMSet.Machine_ID}</ModalHeader>
                 <ModalBody>
