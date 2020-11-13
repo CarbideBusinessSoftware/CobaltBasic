@@ -3,11 +3,10 @@ import {Button, Modal, ModalHeader, ModalBody, Input, Form, FormGroup} from 'rea
 
 /* functional component CloseRepair
 *param repair: The specific repair to be closed
-*param setCurrentRepair: A useState function that will update the selected repair to display in the progress bar
 *param repairs: The full array of repairs, which will be edited once the repair is closed
 *param setRepairs: A useState function that will update the value of repairs
 *returns a button that opens a modal to close up a work repair*/
-function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }) {
+function CloseRepair({repair, repairs, setRepairs, equipment }) {
     const [report, setReport] = useState("");
     const [modal, setModal] = useState(false);
     const toggle = () => setModal(!modal);
@@ -53,7 +52,6 @@ function CloseRepair({repair, setCurrentRepair, repairs, setRepairs, equipment }
             repairsCopy = repairsCopy.filter(rep => rep._id !== res.deletedItem._id);
             setRepairs(repairsCopy);
             toggle();
-            setCurrentRepair(); //clears progress bar so closed order doesn't persist.
         });
     }
     return (

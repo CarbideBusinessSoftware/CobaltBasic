@@ -7,11 +7,10 @@ import DeleteRepair from './DeleteRepair';
 *param issue: the repair to edit.
 *param repairs: an array of all repairs.
 *param setRepairs: a useState function to edit the repairs param.
-*param currentRepair: the repair that is currently displayed in the progress bar. Allows edit to be reflected in progress bar.
 *param setCurrentRepair: a useState function to edit the currentRepair parameter.
 *returns a button that opens a modal form to edit a specific repair.
 */
-function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCurrentRepair}) {
+function EditIssue({equipment, issue, repairs, setRepairs}) {
     const [machineID, setID] = useState(issue.Machine_ID);
     const [problem, setProblem] = useState(issue.Problem);
     const [submitter, setSubmitter] = useState(issue.Submitter);
@@ -51,11 +50,6 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
                 }
             });
             setRepairs(repairsCopy);    //Update the repairs array using the adjusted copy. Frontend now matches backend.
-            if(currentRepair) {
-                if(currentRepair._id === issue._id) {
-                    setCurrentRepair(res.modifiedItem); //if updates bar is looking at edited item, update to reflect changes.
-                }
-            }
             setSpinner(false);  //End spinner animation
         }).then(() => toggle());    //Close Modal
     }
@@ -118,8 +112,7 @@ function EditIssue({equipment, issue, repairs, setRepairs, currentRepair, setCur
                             <Button color = "primary" type = "submit" block>Edit Repair Request</Button>
                         </FormGroup>
                         <FormGroup>
-                            <DeleteRepair repair = {issue} setCurrentRepair = {setCurrentRepair} repairs = {repairs} 
-                                setRepairs = {setRepairs} toggle = {toggle}/>
+                            <DeleteRepair repair = {issue} repairs = {repairs} setRepairs = {setRepairs} toggle = {toggle}/>
                         </FormGroup>
                         <FormGroup>{displaySpinner}</FormGroup>
                     </Form>
