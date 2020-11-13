@@ -1,10 +1,11 @@
 import React, {useState} from 'react';
 import EditIssue from "./EditIssue";
 import CloseRepair from "./CloseRepair";
+import RepairsProgress from "./RepairsProgress";
 import Login from "../../Login";
 import {displayDate} from '../../config/dateDisplay';
 
-function RepairsTableRow({action, index, equipment, repairs, setRepairs, currentUser, currentRepair, setCurrentRepair, loggedIn, setLoggedIn, handleLogout}) {
+function RepairsTableRow({action, index, equipment, repairs, setRepairs, currentUser, loggedIn, setLoggedIn, handleLogout}) {
     const [viewDetails, setViewDetails] = useState(false);  //When true, details of an equipment item will display. When false, details will be hidden
 
     let details;
@@ -12,10 +13,13 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
         details = <tr>
             <td colSpan = "5">
                 <div className = "details" key = {index}>
-                    <EditIssue key = {action._id + "edit"} issue = {action} repairs = {repairs} setRepairs = {setRepairs} 
-                        equipment = {equipment} currentRepair = {currentRepair} setCurrentRepair = {setCurrentRepair}/>
-                    <CloseRepair key = {action._id + "close"} repair = {action} repairs = {repairs} setRepairs = {setRepairs} 
-                        setCurrentRepair = {setCurrentRepair} equipment = {equipment}/>
+                    <div className = "details-buttons">
+                        <EditIssue key = {action._id + "edit"} issue = {action} repairs = {repairs} setRepairs = {setRepairs} 
+                            equipment = {equipment}/>
+                        <CloseRepair key = {action._id + "close"} repair = {action} repairs = {repairs} setRepairs = {setRepairs} 
+                            equipment = {equipment}/>
+                    </div>
+                    <RepairsProgress repairs = {repairs} setRepairs = {setRepairs} currentRepair = {action} currentUser = {currentUser}/>
                 </div>
             </td>
         </tr>
@@ -27,6 +31,7 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
                         handleLogout = {handleLogout} buttonTitle = "Edit" buttonColor = "primary"/>
                     <Login key = {action._id + "closeLogin"} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
                         handleLogout = {handleLogout}buttonTitle = "Submit" buttonColor = "danger"/>
+                    <RepairsProgress repairs = {repairs} setRepairs = {setRepairs} currentRepair = {action} currentUser = {currentUser}/>
                 </div>
             </td>
         </tr>
