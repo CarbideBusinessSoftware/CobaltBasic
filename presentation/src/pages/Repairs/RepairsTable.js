@@ -7,8 +7,9 @@ import "../../stylesheets/longtext.css";
 function RepairsTable({equipment, repairs, setRepairs, currentUser, currentRepair, setCurrentRepair, loggedIn, setLoggedIn, handleLogout}) {
     const displayTableData = repairs.map((action, index) => {
         return (
-            <RepairsTableRow action = {action} index = {index} equipment = {equipment} repairs = {repairs} setRepairs = {setRepairs}
-                currentUser = {currentUser} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} handleLogout = {handleLogout}/>
+            <RepairsTableRow key = {index + "row"} action = {action} index = {index} equipment = {equipment} repairs = {repairs} 
+                setRepairs = {setRepairs} currentUser = {currentUser} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
+                handleLogout = {handleLogout}/>
         )
     });
     return(

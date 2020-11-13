@@ -10,9 +10,9 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
 
     let details;
     if(viewDetails && (currentUser.Priority === 1 || currentUser.Priority === 0)) {
-        details = <tr>
+        details = <tr  key = {index + "loggedInDetails"}>
             <td colSpan = "5">
-                <div key = {index}>
+                <div>
                     <div className = "details-buttons">
                         <EditIssue key = {action._id + "edit"} issue = {action} repairs = {repairs} setRepairs = {setRepairs} 
                             equipment = {equipment}/>
@@ -24,9 +24,9 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
             </td>
         </tr>
     } else if(viewDetails) {
-        details = <tr>
+        details = <tr key = {index + "loggedOutDetails"}>
             <td colSpan = "5">
-                <div className = "details" key = {index}>
+                <div className = "details">
                     <Login key = {action._id + "editLogin"} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
                         handleLogout = {handleLogout} buttonTitle = "Edit" buttonColor = "primary"/>
                     <Login key = {action._id + "closeLogin"} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
