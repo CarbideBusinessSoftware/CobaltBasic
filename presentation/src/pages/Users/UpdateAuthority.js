@@ -33,7 +33,7 @@ function UpdateAuthority({user, users, setUsers}) {
 
     return (
         <div className = "updateauthority">
-            <Button color = "primary" onClick = {toggle} block>Update Authority</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}>Update Authority</Button>
             <Modal isOpen = {modal} className = "modelform">
                 <ModalHeader key = "edithead" toggle = {toggle}>Update Authority</ModalHeader>
                 <ModalBody><Form onSubmit = {handleEdit}>

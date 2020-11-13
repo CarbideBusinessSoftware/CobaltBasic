@@ -13,7 +13,7 @@ function RemoveUsers({user, users, setUsers}) {
         });
     }
     return (
-        <Button color = "danger" onClick = {handleDelete}>Delete User</Button>
+        <Button className = "details-btn" color = "danger" onClick = {handleDelete}>Delete User</Button>
     )
 }
 

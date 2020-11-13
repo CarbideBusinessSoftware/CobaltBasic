@@ -39,7 +39,7 @@ function UpdatePhone({user, users, setUsers}) {
 
     return (
         <>
-            <Button color = "primary" onClick = {toggle} block>Update Phone Notifications</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}>Update Phone Notifications</Button>
             <Modal isOpen = {modal} className = "modalform" toggle = {toggle}>
                 <ModalHeader toggle = {toggle}>Update Phone Number and Notifications</ModalHeader>
                 <ModalBody>

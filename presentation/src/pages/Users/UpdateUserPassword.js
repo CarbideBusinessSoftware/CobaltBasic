@@ -41,7 +41,7 @@ function UpdateUserPassword({user, users, setUsers}) {
 
     return (
         <div className = "editpassword">
-            <Button color = "primary" onClick = {toggle} block> Update Password</Button>
+            <Button className = "details-btn" color = "primary" onClick = {toggle}> Update Password</Button>
             <Modal isOpen = {modal} className = "modelform">
                 <ModalHeader key = "addhead" toggle = {toggle}>Update Password</ModalHeader>
                 <ModalBody><Form onSubmit = {handleEdit}>
