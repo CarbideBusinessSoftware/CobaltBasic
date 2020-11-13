@@ -12,7 +12,7 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
     if(viewDetails && (currentUser.Priority === 1 || currentUser.Priority === 0)) {
         details = <tr>
             <td colSpan = "5">
-                <div className = "details" key = {index}>
+                <div key = {index}>
                     <div className = "details-buttons">
                         <EditIssue key = {action._id + "edit"} issue = {action} repairs = {repairs} setRepairs = {setRepairs} 
                             equipment = {equipment}/>

@@ -1,7 +1,7 @@
 .clickable {    /* Selects all elements with class/className of 'clickable'.*/
     cursor: pointer;    /*When the cursor is over the element, it will change into the pointer. */
 }
-.details {  /* Selects all elements with class/className of 'details'*/
+.details-buttons, .details {  /* Selects all elements with class/className of 'details'*/
     display: flex;  /* Uses flex to organize items inside element*/
     flex-direction: row;    /* Show items horizontally. Need display: flex in order for this to work*/
 }

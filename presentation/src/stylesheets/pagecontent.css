@@ -2,27 +2,11 @@
     margin-left: 11%;
     margin-right: 1%;
 }
-.table-card{
-    float:left;
-    width: 74%;
-    height: 100vh;
-    overflow-y: auto;
-}
-.progress-card {
-    height: 100vh;
-    width: 25%;
-    display: flex;
-    flex-direction: column;
-    background-color:  #E9E1D0;
-    float: right;
-    position: relative;
-}
+
 .progress-header {
     float: top;
 }
 .progress-footer {
-    position: absolute;
-    bottom: 0;
     width: 100%;
 }
 
