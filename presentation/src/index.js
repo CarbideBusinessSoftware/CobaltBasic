@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import './stylesheets/index.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './fonts/d-din.condensed.ttf';
 import App from './App';
 import * as serviceWorker from './extras/serviceWorker';
 

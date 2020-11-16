@@ -1,5 +1,7 @@
 .App {
   background-color: #F3EEE4;
   min-height : 100vh;
+  font-family: dDinCondensed;
+  font-size: large;
 }
 
