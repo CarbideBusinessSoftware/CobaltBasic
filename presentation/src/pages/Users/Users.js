@@ -6,11 +6,11 @@ import SingleUser from './SingleUser';
 import Login from '../../Login';
 import "../../stylesheets/pagecontent.css";
 
-function Users({users, setUsers, currentUser, loggedIn, setLoggedIn, handleLogout}) {
+function Users({users, setUsers, currentUser, setCurrentUser, loggedIn, setLoggedIn, handleLogout}) {
   let displayAddUserBtn = currentUser.Priority === 1 ? <Card><AddNewUser users = {users} setUsers = {setUsers}/></Card>
     : null;
   let displayTable = currentUser.Priority === 1 ? <UsersTable users = {users} setUsers = {setUsers} currentUser = {currentUser}/>
-    : <SingleUser users = {users} setUsers = {setUsers} currentUser = {currentUser}/>
+    : <SingleUser users = {users} setUsers = {setUsers} currentUser = {currentUser} setCurrentUser = {setCurrentUser}/>
 
     let forceLogin = loggedIn ? null 
     : <Login loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} handleLogout = {handleLogout} startOpen = {true}/>

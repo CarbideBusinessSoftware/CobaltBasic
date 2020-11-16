@@ -30,7 +30,7 @@ const CMSSRouter = () => {
     const getUserInfo = () => {
         if(getToken()) {
             fetch(`${process.env.REACT_APP_API_URL}/api/users/id/${getToken()}`)
-            .then(response => response.json()).then(userInfo => setCurrentUser(userInfo))
+            .then(response => response.json()).then(userInfo => setCurrentUser(userInfo));
         }
     }
 
@@ -72,7 +72,7 @@ const CMSSRouter = () => {
                 <NavBar loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} handleLogout = {handleLogout}/>
                 <Switch>
                     <Route exact path="/users">
-                        <Users currentUser = {currentUser} users = {users} setUsers = {setUsers} 
+                        <Users currentUser = {currentUser} setCurrentUser = {setCurrentUser} users = {users} setUsers = {setUsers} 
                         loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} handleLogout = {handleLogout}/>
                     </Route>
                     <Route exact path="/equipment">
