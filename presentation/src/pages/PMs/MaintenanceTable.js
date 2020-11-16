@@ -2,6 +2,7 @@ import React, {useCallback, useEffect} from "react";
 import {Table} from "reactstrap";
 import SortTable from "../../SortTable";
 import PMTableRow from "./PMTableRow";
+import {diffFromToday} from "../../config/dateDisplay";
 
 function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
     const getMaintenance = useCallback(() => {
@@ -19,10 +20,15 @@ function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
     }, [getMaintenance]);
 
     const displayTableData = prevent.map((action, index) => {
-        return (
-            <PMTableRow key = {index + "TableRow"} action = {action} equipment = {equipment} prevent = {prevent} 
-                setPrevent = {setPrevent} currentUser = {currentUser}/> 
-        );
+        if(diffFromToday(action.Date_Scheduled) <= 1) {
+            return (
+                <PMTableRow key = {index + "TableRow"} action = {action} equipment = {equipment} prevent = {prevent} 
+                    setPrevent = {setPrevent} currentUser = {currentUser}/> 
+            );
+        } else {
+            return null;
+        }
+
     });
     
     return(
