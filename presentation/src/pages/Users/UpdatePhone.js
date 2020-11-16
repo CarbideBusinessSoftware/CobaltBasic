@@ -6,7 +6,7 @@ param user: A user object
 param users: An array of all user objects
 param setUsers: A useState function that allows us to change the value of the users array
 UpdatePhone returns a button that opens up a modal form to edit the values of */
-function UpdatePhone({user, users, setUsers}) {
+function UpdatePhone({user, users, setUsers, setCurrentUser}) {
     const [phone, setPhone] = useState(user.Phone);
     const [notification, setNotification] = useState(user.Notifications);
     const [modal, setModal] = useState(false);
@@ -23,12 +23,19 @@ function UpdatePhone({user, users, setUsers}) {
             body: JSON.stringify(request)
         }).then(response => response.json()).then(res => {
             let usersCopy = [...users];
+            let rightIndex;
             usersCopy.forEach((item, index) => {
                 if(item._id === res.modifiedItem._id) {
                     usersCopy[index] = res.modifiedItem;
+                    rightIndex = index;
                 }
             });
             setUsers(usersCopy);
+            if(setCurrentUser) {    //if setCurrentUser is defined (which it is defined when used to display info on a single user)
+                let userCopy = usersCopy[rightIndex];   //get a copy of the single user to update that value
+                delete userCopy.Password;   //Limit access of user passwords, even when encrypted
+                setCurrentUser(userCopy);   //Update the current user object to reflect the phone number changes
+            }
         }).then(() => {
             setSpinner(false);
             toggle();
