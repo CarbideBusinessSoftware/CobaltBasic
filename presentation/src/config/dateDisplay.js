@@ -17,3 +17,9 @@ export const formDate = (date) => {
     }
     return year + "-".concat(month, "-", day);
 }
+
+export const diffFromToday = (date) => {
+    const today = new Date(date);   //Caputure the current date
+    let diffTime = date - today;    //capture the milisecond difference
+    return diffTime/ (1000 * 60 * 60 * 24); //return the day difference by converting the milisecond difference
+}
