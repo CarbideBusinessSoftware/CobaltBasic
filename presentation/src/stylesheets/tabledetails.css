@@ -5,7 +5,7 @@
     display: flex;  /* Uses flex to organize items inside element*/
     flex-direction: row;    /* Show items horizontally. Need display: flex in order for this to work*/
 }
-.details-btn {
+.details-btn, .details-statement {
     margin-right: 10px;
 }
 
