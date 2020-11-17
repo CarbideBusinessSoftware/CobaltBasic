@@ -30,28 +30,28 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(cors());
 
-app.set('trust proxy', true);
+// app.set('trust proxy', true);
 
-const getClientIp = function(req) {
-  let ipAddress = req.connection.remoteAddress;
-  if(!ipAddress) {
-      return '';
-  }
-  //removes potential fluff from ipAddress
-  if(ipAddress.substr(0,7) == "::ffff:") {
-      ipAddress = ipAddress.substr(7);
-  }
-  return ipAddress;
-}
+// const getClientIp = function(req) {
+//   let ipAddress = req.connection.remoteAddress;
+//   if(!ipAddress) {
+//       return '';
+//   }
+//   //removes potential fluff from ipAddress
+//   if(ipAddress.substr(0,7) == "::ffff:") {
+//       ipAddress = ipAddress.substr(7);
+//   }
+//   return ipAddress;
+// }
 
-app.use(function(req, res, next) {
-  let ipAddress = getClientIp(req);
-  if(process.env.WHITELIST.split(",").indexOf(ipAddress) !== -1) {
-      next();
-  } else {
-      res.send(ipAddress + ' IP is not in whitelist');
-  }
-});
+// app.use(function(req, res, next) {
+//   let ipAddress = getClientIp(req);
+//   if(process.env.WHITELIST.split(",").indexOf(ipAddress) !== -1) {
+//       next();
+//   } else {
+//       res.send(ipAddress + ' IP is not in whitelist');
+//   }
+// });
 
 //Setting up the base URI's for each router, allowing access to each API
 app.use('/api/equipment', equipmentRouter);
