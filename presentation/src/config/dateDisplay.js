@@ -19,7 +19,8 @@ export const formDate = (date) => {
 }
 
 export const diffFromToday = (date) => {
-    const today = new Date(date);   //Caputure the current date
-    let diffTime = date - today;    //capture the milisecond difference
+    const today = new Date();   //Caputure the current date
+    const givenDate = new Date(date);
+    let diffTime = givenDate.getTime() - today.getTime();    //capture the milisecond difference
     return diffTime/ (1000 * 60 * 60 * 24); //return the day difference by converting the milisecond difference
 }

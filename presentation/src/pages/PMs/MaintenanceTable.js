@@ -20,7 +20,7 @@ function MaintenanceTable({equipment, prevent, setPrevent, currentUser}) {
     }, [getMaintenance]);
 
     const displayTableData = prevent.map((action, index) => {
-        if(diffFromToday(action.Date_Scheduled) <= 1) {
+        if(diffFromToday(action.Date_Scheduled) <= 1.5) {
             return (
                 <PMTableRow key = {index + "TableRow"} action = {action} equipment = {equipment} prevent = {prevent} 
                     setPrevent = {setPrevent} currentUser = {currentUser}/> 
