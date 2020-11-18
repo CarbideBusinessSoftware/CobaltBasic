@@ -6,7 +6,7 @@ import {Button} from 'reactstrap';
 *param repairs: The full array of repairs, which will be edited once the repair is closed
 *param setRepairs: A useState function that will update the value of repairs
 *returns a button that will delete the repair without writing to the equipment history.*/
-function DeleteRepair({repair, repairs, setRepairs, toggle}) {
+function DeleteRepair({repair, repairs, setRepairs, toggle, buttonText}) {
     const handleDelete = (event) => {
         event.preventDefault();
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${repair._id}`, {
@@ -15,12 +15,20 @@ function DeleteRepair({repair, repairs, setRepairs, toggle}) {
             let repairsCopy = [...repairs]; //Makes a copy of the repairs array
             repairsCopy = repairsCopy.filter(rep => rep._id !== res.deletedItem._id);   //Removes the deleted repair from front end copy
             setRepairs(repairsCopy);    //Set repairs array to value of copy with right repair removed.
-            toggle();
+            if(toggle) {
+                toggle();
+            }
         });
     }
-    return (
-        <Button type = "button" color = "danger" onClick = {handleDelete} block>Delete</Button>
-    )
+    if(buttonText) {
+        return (
+            <Button type = "button" color = "danger" onClick = {handleDelete}>{buttonText}</Button>
+        )
+    } else {
+        return (
+            <Button type = "button" color = "danger" onClick = {handleDelete} block>Delete</Button>
+        )
+    }
 }
 
 export default DeleteRepair;
