@@ -45,7 +45,7 @@ function Login({loggedIn, setLoggedIn, handleLogout, buttonTitle, buttonColor, s
 
     let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;
 
-    let renderButtonLogin = buttonTitle ? <Button color = {buttonColor} onClick = {toggle}>{buttonTitle}</Button>
+    let renderButtonLogin = buttonTitle ? <Button className = "details-btn" color = {buttonColor} onClick = {toggle}>{buttonTitle}</Button>
         : <button onClick = {toggle}>Login</button>
     if(startOpen) {
         return (
