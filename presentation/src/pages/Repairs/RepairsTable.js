@@ -16,11 +16,15 @@ returns a sortable table containing all current repairs in progress.*/
 function RepairsTable({equipment, repairs, setRepairs, currentUser, loggedIn, setLoggedIn, handleLogout}) {
     //Generates all of the rows using the repairs array
     const displayTableData = repairs.map((action, index) => {
-        return (
-            <RepairsTableRow key = {index + "row"} action = {action} index = {index} equipment = {equipment} repairs = {repairs} 
-                setRepairs = {setRepairs} currentUser = {currentUser} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
-                handleLogout = {handleLogout}/>
-        )
+        if(action.Approved) {
+            return (
+                <RepairsTableRow key = {index + "row"} action = {action} index = {index} equipment = {equipment} repairs = {repairs} 
+                    setRepairs = {setRepairs} currentUser = {currentUser} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
+                    handleLogout = {handleLogout} approved = {true}/>
+            )
+        } else {
+            return null;
+        } 
     });
     return(
         <Table hover>
