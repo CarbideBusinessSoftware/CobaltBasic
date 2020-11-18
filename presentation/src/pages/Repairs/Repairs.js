@@ -1,6 +1,7 @@
 import React from 'react';
 import {Card} from 'reactstrap';
 import RepairsTable from "./RepairsTable";
+import RepairsPending from "./RepairsPending";
 import AddNewIssue from "./AddNewIssue";
 import "../../stylesheets/pagecontent.css";
 
@@ -18,9 +19,17 @@ function Repairs({equipment, currentUser, loggedIn, setLoggedIn, handleLogout, r
     <div className = "pagecontent">
       <Card>
         <AddNewIssue repairs = {repairs} setRepairs = {setRepairs} equipment = {equipment}/>
-        <RepairsTable currentUser = {currentUser} 
-          repairs = {repairs} setRepairs = {setRepairs} equipment = {equipment} loggedIn = {loggedIn} 
-          setLoggedIn = {setLoggedIn} handleLogout = {handleLogout}/>
+      </Card>
+      <Card>
+        <div>Pending Approval</div>
+        <RepairsPending currentUser = {currentUser} repairs = {repairs} setRepairs = {setRepairs} 
+          equipment = {equipment} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
+          handleLogout = {handleLogout}/>
+      </Card>
+      <Card>
+        <RepairsTable currentUser = {currentUser} repairs = {repairs} setRepairs = {setRepairs} 
+          equipment = {equipment} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
+          handleLogout = {handleLogout}/>
       </Card>
     </div>
   );
