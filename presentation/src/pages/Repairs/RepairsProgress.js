@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import {Form, Button, Input, CardHeader, CardBody, CardFooter, ListGroup, ListGroupItem} from 'reactstrap';
+import {Form, Button, Input} from 'reactstrap';
+import "../../stylesheets/progress.css";
 
 function RepairsProgress({repairs, setRepairs, currentRepair, currentUser}) {
     const [Desc, setDesc] = useState("");
@@ -29,38 +30,35 @@ function RepairsProgress({repairs, setRepairs, currentRepair, currentUser}) {
         });
     }
 
-    let displayProblem = (!currentRepair) ? null : 
-        <ListGroupItem key = "Problem">{currentRepair.Submitter}: {currentRepair.Problem}</ListGroupItem>
-    
-    let displayProgressItems = (!currentRepair) ? null : currentRepair.Progress.map((action, index) => {
+    let displayProgressItems = currentRepair.Progress.map((action, index) => {
         return (
-            <ListGroupItem key = {index}>{action.Submitter}: {action.Desc}</ListGroupItem>
+            <div key = {index} className = 'progress-item'>{action.Submitter}: {action.Desc}</div>
         )
     });
 
-    let displayHeader = (!currentRepair) ? 
-        "Select a repair to view and add progress" 
-        : `Progress of ${currentRepair.Machine_ID}`;
+    let progressItemContainer = currentRepair.Progress.length > 0 ?
+        <div className = "progress-items">
+            {displayProgressItems}
+        </div>
+        : null;
 
-    let displayForm = (currentRepair && (currentUser.Priority === 1 || currentUser.Priority === 0)) ? 
-           <CardFooter className = "progress-footer"><Form onSubmit = {handleEdit}>
-                <Input type = "textarea" placeholder = "Add progress description" 
-                    value = {Desc} onChange = {({target}) => setDesc(target.value)} required/>
-                <Button color = "primary" block>Add Progress</Button>
-            </Form></CardFooter>
+    let displayForm = (currentUser.Priority === 1 || currentUser.Priority === 0) ? 
+        <Form className = "progress-form" onSubmit = {handleEdit}>
+            <Input className = "progress-input" type = "textarea" placeholder = "Add progress description" 
+                value = {Desc} onChange = {({target}) => setDesc(target.value)} required/>
+            <Button className = "progress-button" color = "primary" block>Add Progress</Button>
+        </Form>
         : null;
 
     return (
-        <div className = 'repairsprogress'>
-            <CardHeader className = "progress-header">{displayHeader}</CardHeader>
-            <CardBody className = "progress-list">
-                <ListGroup>
-                    {displayProblem}
-                    {displayProgressItems}
-                </ListGroup>
-            </CardBody>
-            {displayForm}
-        </div>
+        <>
+            <div className = 'progress-problem'>{currentRepair.Submitter}: {currentRepair.Problem}</div>
+            <h3 className = 'progress-header'>Progress</h3>
+            <div className = 'progress-area'>
+                {progressItemContainer}
+                {displayForm}
+            </div>   
+        </>
     )
 }
 

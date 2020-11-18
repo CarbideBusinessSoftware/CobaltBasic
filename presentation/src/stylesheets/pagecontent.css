@@ -4,18 +4,6 @@
     margin-right: 0%;
 }
 
-.progress-header {
-    float: top;
-}
-.progress-footer {
-    width: 100%;
-}
-
-.progress-list {
-    max-height: 70vh;
-    overflow-y: auto;
-}
-
 .card, .list-group-item, .modal-header, .modal-body, .form {
     background-color: #E9E1D0;
 }

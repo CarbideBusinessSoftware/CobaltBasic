@@ -1,0 +1,30 @@
+.repairs-progress {
+    background-color: #ddd4bb;
+}
+.progress-problem {
+    width: 98%;
+    font-size: x-large;
+    background-color: #F3EEE4;
+    margin-top: 1%;
+    border: 3px groove;
+}
+.progress-area {
+    width: 98%;
+    display: flex;
+}
+.progress-items {
+    display: flex;
+    overflow-x: auto;
+    border: 2px solid black;
+}
+.progress-item {
+    min-width: 30%;
+    margin: 0;
+    padding: 10px;
+    border-right: 2px solid black;
+}
+.progress-form {
+    min-width: 30%;
+    padding: 5px;
+    border: 2px solid black;
+}

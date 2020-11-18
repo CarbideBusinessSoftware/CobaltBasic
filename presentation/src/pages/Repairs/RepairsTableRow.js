@@ -4,13 +4,14 @@ import CloseRepair from "./CloseRepair";
 import RepairsProgress from "./RepairsProgress";
 import Login from "../../Login";
 import {displayDate} from '../../config/dateDisplay';
+import "../../stylesheets/progress.css";
 
 function RepairsTableRow({action, index, equipment, repairs, setRepairs, currentUser, loggedIn, setLoggedIn, handleLogout}) {
     const [viewDetails, setViewDetails] = useState(false);  //When true, details of an equipment item will display. When false, details will be hidden
 
     let details;
     if(viewDetails && (currentUser.Priority === 1 || currentUser.Priority === 0)) {
-        details = <tr  key = {index + "loggedInDetails"}>
+        details = <tr  className = 'repairs-progress' key = {index + "loggedInDetails"}>
             <td colSpan = "5">
                 <div>
                     <div className = "details-buttons">
@@ -24,7 +25,7 @@ function RepairsTableRow({action, index, equipment, repairs, setRepairs, current
             </td>
         </tr>
     } else if(viewDetails) {
-        details = <tr key = {index + "loggedOutDetails"}>
+        details = <tr className = 'repairs-progress' key = {index + "loggedOutDetails"}>
             <td colSpan = "5">
                 <div className = "details">
                     <Login key = {action._id + "editLogin"} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
