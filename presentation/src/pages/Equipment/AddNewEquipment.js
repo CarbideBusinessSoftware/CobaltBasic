@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import {Alert, Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button} from "reactstrap";
+import "../../stylesheets/form.css";
 
 function AddNewEquipment({equipmentList, setEquipment}) {
     const [machineID, setID] = useState("");
@@ -68,7 +69,7 @@ function AddNewEquipment({equipmentList, setEquipment}) {
     return(
         <div className = "addequipment">
             <Button color = "primary" block onClick = {toggle}>Add New Equipment</Button>
-            <Modal isOpen = {modal} className = "modalform">
+            <Modal isOpen = {modal} className = "modalform" toggle = {toggle}>
                 <ModalHeader key = "addhead" toggle = {toggle}>Add New Equipment</ModalHeader>
                 <ModalBody><Form onSubmit = {handleSubmit}>
                     <FormGroup>
@@ -92,18 +93,41 @@ function AddNewEquipment({equipmentList, setEquipment}) {
                             value = {modelNum} required onChange = {({target}) => setModelNum(target.value)}/>
                     </FormGroup>
                     <Label>Machine Priority</Label>
+                    <FormGroup inline>
+                            <Label className = "left-label">Low</Label>
+                            <Label className = "left-label">Medium</Label>
+                            <Label className = "right-label">High</Label>
+                        </FormGroup>
                     <FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)}
-                            checked = {priority === 1}/>{' '}Low</Label>
+                        <FormGroup check inline className = "radio-button">
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)} checked = {priority === 1}/>
+                                1
+                            </Label>
                         </FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(2)} 
-                            checked = {priority === 2}/>{' '}Mid</Label>
+                        <FormGroup check inline className = "radio-button">
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(2)} checked = {priority === 2}/>
+                                2
+                            </Label>
                         </FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)}
-                            checked = {priority === 3}/>{' '}High</Label>
+                        <FormGroup check inline className = "radio-button">
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)} checked = {priority === 3}/>
+                                3
+                            </Label>
+                        </FormGroup>
+                        <FormGroup check inline className = "radio-button">
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(4)} checked = {priority === 4}/>
+                                4
+                            </Label>
+                        </FormGroup>
+                        <FormGroup check inline>
+                            <Label check>
+                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(5)} checked = {priority === 5}/>
+                                5
+                            </Label>
                         </FormGroup>
                     </FormGroup>
                     <FormGroup>
