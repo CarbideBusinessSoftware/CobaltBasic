@@ -10,9 +10,8 @@ import {Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button, Sp
  returns a button that opens a modal containing a form to add a new repair request*/
 function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairToggle}) {
     const [machineID, setID] = useState("");        //Used to capture values in form
-    const [problem, setProblem] = useState("");     //  ''
-    const [submitter, setSubmitter] = useState(""); //  ''
-    const [priority, setPriority] = useState(1);    //Used to capture value in form. Represented in form by 
+    const [problem, setProblem] = useState("");
+    const [submitter, setSubmitter] = useState("");
     const [modal, setModal] = useState(false);      //a boolean to tell the component to be open. Used on repairs page, not on home page.
     const [spinner, setSpinner] = useState(false);  //a boolean that controls whether the loading spinner should be on or off.
     const toggle = () => setModal(!modal);          //allows us to pass setModal to the modal for proper toggling.
@@ -21,7 +20,6 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
         setID("");
         setProblem("");
         setSubmitter("");
-        setPriority(1);
         if(setRepairToggle) {
             setRepairToggle();
         } else {
@@ -51,9 +49,9 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
             Date_Submitted : new Date(), 
             Problem : problem,
             Submitter : submitter,
-            Machine_Priority : equipPriority,   //Keeps track of the equipment priority since it is mutable by the user
-            Priority : priority + equipPriority,//The total priority of a repair. Severity of the issue + priority of the machine
-            Progress : []                       //A place to keep track of progress on the repair. Viewed and edited in the Progress bar.
+            Priority : equipPriority,   //The initial priority level of a repair is the priority level of the equipment.
+            Approved : false,           //All new repair requests need to be approved by a technician or admin.
+            Progress : []               //A place to keep track of progress on the repair. Viewed and edited in the Progress bar.
         }
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs`, {
             method : 'POST',
@@ -98,21 +96,6 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
                         <Input type = "text" placeholder = "Submitted by" id = "submitter" 
                             value = {submitter} required onChange = {({target}) => setSubmitter(target.value)}/>
                     </FormGroup>
-                    <Label>Issue Severity</Label>
-                    <FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)}
-                            checked = {priority === 1}/>{' '}Low</Label>
-                        </FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(2)}
-                            checked = {priority === 2}/>{' '}Mid</Label>
-                        </FormGroup>
-                        <FormGroup check inline><Label check>
-                            <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)}
-                            checked = {priority === 3}/>{' '}High</Label>
-                        </FormGroup>
-                    </FormGroup>
                     <FormGroup><Button color = "primary" type = "submit" block>Add Repair Request</Button></FormGroup>
                     <FormGroup>{displaySpinner}</FormGroup>
                 </Form></ModalBody>
@@ -142,21 +125,6 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
                             <Label for = "submitter">Submitted by</Label>
                             <Input type = "text" placeholder = "Submitted by" id = "submitter" 
                                 value = {submitter} required onChange = {({target}) => setSubmitter(target.value)}/>
-                        </FormGroup>
-                        <Label>Issue Severity</Label>
-                        <FormGroup>
-                            <FormGroup check inline><Label check>
-                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)}
-                                checked = {priority === 1}/>{' '}Low</Label>
-                            </FormGroup>
-                            <FormGroup check inline><Label check>
-                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(2)}
-                                checked = {priority === 2}/>{' '}Mid</Label>
-                            </FormGroup>
-                            <FormGroup check inline><Label check>
-                                <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)}
-                                checked = {priority === 3}/>{' '}High</Label>
-                            </FormGroup>
                         </FormGroup>
                         <FormGroup><Button color = "primary" type = "submit" block>Add Repair Request</Button></FormGroup>
                         <FormGroup>{displaySpinner}</FormGroup>
