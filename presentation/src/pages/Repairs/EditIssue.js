@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import {Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button, Spinner} from "reactstrap";
 import DeleteRepair from './DeleteRepair';
+import "../../stylesheets/form.css";
 
 /* functional component EditIssue 
 *param equipment: an array of all equipment items.
@@ -14,7 +15,7 @@ function EditIssue({equipment, issue, repairs, setRepairs}) {
     const [machineID, setID] = useState(issue.Machine_ID);
     const [problem, setProblem] = useState(issue.Problem);
     const [submitter, setSubmitter] = useState(issue.Submitter);
-    const [priority, setPriority] = useState(issue.Priority - issue.Machine_Priority);  //Need to capture original repair severity
+    const [priority, setPriority] = useState(issue.Priority);
     const [modal, setModal] = useState(false);  //Controls when the modal is opened or closed
     const [spinner, setSpinner] = useState(false);  //Controls when the spinning animation is displayed
     const toggle = () => setModal(!modal);      //Allows us to pass setModal to the Modal reactstrap component
@@ -22,11 +23,9 @@ function EditIssue({equipment, issue, repairs, setRepairs}) {
     const handleEdit = (event) => {
         event.preventDefault(); //Prevents button default action when clicked.
         setSpinner(true);       //Turn on spinner animation
-        let equipPriority;
         let Equipment_ID;
-        equipment.forEach((item, index) => {    //Searches equipment array to get up-to-date equipment priority and id
+        equipment.forEach((item, index) => {    //Searches equipment array to get up-to-date equipment id
             if(item.Machine_ID === machineID) { //This is critical if the user edits the equipment item the repair should be for.
-                equipPriority = item.Priority;
                 Equipment_ID = item._id;
             }
         });
@@ -35,8 +34,7 @@ function EditIssue({equipment, issue, repairs, setRepairs}) {
             Equipment_ID, 
             Problem : problem,
             Submitter : submitter,
-            Machine_Priority : equipPriority,
-            Priority : priority + equipPriority,
+            Priority : priority
         }
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${issue._id}`, {
             method : 'PATCH',
@@ -88,23 +86,40 @@ function EditIssue({equipment, issue, repairs, setRepairs}) {
                                 value = {submitter} required onChange = {({target}) => setSubmitter(target.value)}/>
                         </FormGroup>
                         <Label>Issue Severity</Label>
+                        <FormGroup inline>
+                            <Label className = "left-label">Low</Label>
+                            <Label className = "left-label">Medium</Label>
+                            <Label className = "right-label">High</Label>
+                        </FormGroup>
                         <FormGroup>
-                            <FormGroup check inline>
+                            <FormGroup check inline className = "radio-button">
                                 <Label check>
                                     <Input type = "radio" name = "radio1" required onChange = {() => setPriority(1)} checked = {priority === 1}/>
-                                    Low
+                                    1
                                 </Label>
                             </FormGroup>
-                            <FormGroup check inline>
+                            <FormGroup check inline className = "radio-button">
                                 <Label check>
                                     <Input type = "radio" name = "radio1" required onChange = {() => setPriority(2)} checked = {priority === 2}/>
-                                    Mid
+                                    2
+                                </Label>
+                            </FormGroup>
+                            <FormGroup check inline className = "radio-button">
+                                <Label check>
+                                    <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)} checked = {priority === 3}/>
+                                    3
+                                </Label>
+                            </FormGroup>
+                            <FormGroup check inline className = "radio-button">
+                                <Label check>
+                                    <Input type = "radio" name = "radio1" required onChange = {() => setPriority(4)} checked = {priority === 4}/>
+                                    4
                                 </Label>
                             </FormGroup>
                             <FormGroup check inline>
                                 <Label check>
-                                    <Input type = "radio" name = "radio1" required onChange = {() => setPriority(3)} checked = {priority === 3}/>
-                                    High
+                                    <Input type = "radio" name = "radio1" required onChange = {() => setPriority(5)} checked = {priority === 5}/>
+                                    5
                                 </Label>
                             </FormGroup>
                         </FormGroup>
