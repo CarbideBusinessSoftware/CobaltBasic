@@ -4,18 +4,20 @@ import CloseRepair from "./CloseRepair";
 import RepairsProgress from "./RepairsProgress";
 import DeleteRepair from "./DeleteRepair";
 import Approve from "./Approve";
+import EditPriority from './EditPriority';
 import Login from "../../Login";
 import {displayDate} from '../../config/dateDisplay';
 import "../../stylesheets/progress.css";
 
 function RepairsTableRow({action, index, equipment, repairs, setRepairs, currentUser, loggedIn, setLoggedIn, handleLogout, approved}) {
     const [viewDetails, setViewDetails] = useState(false);  //When true, details of an equipment item will display. When false, details will be hidden
+    const [priority, setPriority] = useState(action.Priority);
 
     let progressOrApprove = approved ? <RepairsProgress repairs = {repairs} setRepairs = {setRepairs} currentRepair = {action} 
         currentUser = {currentUser}/>
-        : null;
+        : <EditPriority priority = {priority} setPriority = {setPriority}/>;
 
-    let approveButton = !approved ? <Approve repair = {action} repairs = {repairs} setRepairs = {setRepairs}/>
+    let approveButton = !approved ? <Approve repair = {action} repairs = {repairs} setRepairs = {setRepairs} priority = {priority}/>
         : null;
 
     let closeOrReject = (approved && (currentUser.Priority === 1 ||currentUser.Priority === 0)) ? 
