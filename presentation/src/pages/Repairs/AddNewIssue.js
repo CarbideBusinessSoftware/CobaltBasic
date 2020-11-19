@@ -60,7 +60,9 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
         }).then(response => response.json()).then(res => {  //Take the response from the server to add the new repair to the front end
             let repairsCopy = [...repairs]; //I need to make a copy by value first.
             repairsCopy.push(res.insertedItem); //Add the new repair to the end of the copy of the list.
-            repairsCopy = repairsCopy.sort((a, b) => b.Priority - a.Priority);  //Sorts the order of repairs by highest Priority
+            repairsCopy = repairsCopy.sort((a, b) => {
+                return new Date(b.Date_Submitted) - new Date(a.Date_Submitted);
+            });  //Sorts the order of repairs by highest Priority
             setRepairs(repairsCopy);    //Set the repairs array to the value of the changed copy. Required to allow the component to re-render.
         }).then(() => closeForm());
     }

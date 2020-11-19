@@ -56,7 +56,9 @@ const CMSSRouter = () => {
     const getRepairs = () => {
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs`)
         .then(response => response.json()).then(res => {
-            let sortedRes = res.sort((a, b) => b.Priority - a.Priority);
+            let sortedRes = res.sort((a, b) => {
+                return new Date(b.Date_Submitted) - new Date(a.Date_Submitted);
+            });
             setRepairs(sortedRes)});
     }
 
