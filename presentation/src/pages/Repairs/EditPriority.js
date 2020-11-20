@@ -1,7 +1,11 @@
 import React from 'react';
 import {Form, FormGroup, Label, Input} from 'reactstrap';
-import "../../stylesheets/form.css";
+import "../../stylesheets/form.css";    //spacing styling for the radio buttons and labels
 
+/* React functional component EditPriority
+*param priority: the current level for the priority of the repair.
+*param setPriority: a useState function that changes the value of priority.
+*Returns a radio button form to change the value of priority before a repair is approved.*/
 function EditPriority({priority, setPriority}) {
     return (
         <Form>

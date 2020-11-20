@@ -26,32 +26,32 @@ function CloseRepair({repair, repairs, setRepairs, equipment }) {
                     } 
                 });
             }
-            if(containsItem) {
-                let Repairs_History = containsItem.Repairs_History;
-                Repairs_History.push({  //edit the history of that equipment item
-                    Problem : repair.Problem,
-                    Desc : report,
-                    Report_Date : repair.Date_Submitted,
-                    Completed_Date : new Date()
+            if(containsItem) {  //if the right item is never found, this if statement will be false, preventing an app crash
+                let Repairs_History = containsItem.Repairs_History; //grab the repairs history
+                Repairs_History.push({  //add the latest repair closure to the end of the repair history array
+                    Problem : repair.Problem,   //Initial description of the repair need
+                    Desc : report,              //The description of the action taken to solve issue
+                    Report_Date : repair.Date_Submitted,    //Date repair was first reported
+                    Completed_Date : new Date() //Date repair was completed
                 });
-                let addedHistory = {
-                    Repairs_History
+                let addedHistory = {    //Request object
+                    Repairs_History //Send updated value of Repairs_History to server
                 }   
                 fetch(`${process.env.REACT_APP_API_URL}/api/history/${containsItem._id}`, {
-                    method : 'PATCH',   //Editing
-                    headers : {'Content-Type' : 'application/json'},
-                    body: JSON.stringify(addedHistory)
+                    method : 'PATCH',   //Send patch request to history api router
+                    headers : {'Content-Type' : 'application/json'},    //Stucture of request is JSON
+                    body: JSON.stringify(addedHistory)  //Send a string representation of the addedHistory object
                 });
             }
         });
         //we also want to remove the repair from the repairs list
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${repair._id}`, {
-            method : "DELETE"
-        }).then(response => response.json()).then(res => {
-            let repairsCopy = [...repairs];
-            repairsCopy = repairsCopy.filter(rep => rep._id !== res.deletedItem._id);
-            setRepairs(repairsCopy);
-            toggle();
+            method : "DELETE"   //send delete request to repairs api router
+        }).then(response => response.json()).then(res => {  //Convert server response to an object
+            let repairsCopy = [...repairs]; //Copy the value of repairs array to properly change its state value
+            repairsCopy = repairsCopy.filter(rep => rep._id !== res.deletedItem._id);   //Remove the completed repair from copy
+            setRepairs(repairsCopy);    //use React hook to update state of repairs array
+            toggle();   //close the form modal
         });
     }
     return (

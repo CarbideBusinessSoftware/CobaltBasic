@@ -8,7 +8,6 @@ import "../../stylesheets/form.css";
 *param issue: the repair to edit.
 *param repairs: an array of all repairs.
 *param setRepairs: a useState function to edit the repairs param.
-*param setCurrentRepair: a useState function to edit the currentRepair parameter.
 *returns a button that opens a modal form to edit a specific repair.
 */
 function EditIssue({equipment, issue, repairs, setRepairs}) {
@@ -30,17 +29,17 @@ function EditIssue({equipment, issue, repairs, setRepairs}) {
             }
         });
         const editedRequest = {     //JSON object to send to server for edit request
-            Machine_ID : machineID,
-            Equipment_ID, 
-            Problem : problem,
-            Submitter : submitter,
-            Priority : priority
+            Machine_ID : machineID, //the user created name for a piece of equipment the repair is for
+            Equipment_ID,           //the Mongo ObjectID associated with the equipment the repair is on
+            Problem : problem,      //a description of the damages or issues the item has
+            Submitter : submitter,  //the user who submitted the request
+            Priority : priority     //the level of severity the repair has. 1 for low and 5 for high.
         }
         fetch(`${process.env.REACT_APP_API_URL}/api/repairs/${issue._id}`, {
-            method : 'PATCH',
-            headers : {'Content-Type' : 'application/json'},
+            method : 'PATCH',   //send the repairs api a patch request
+            headers : {'Content-Type' : 'application/json'},    //tell the server to expect a JSON object
             body: JSON.stringify(editedRequest) //Stringify the JSON object request
-        }).then(response => response.json()).then(res => {
+        }).then(response => response.json()).then(res => {  //Restore the server's response into an object we can read
             let repairsCopy = [...repairs]; //Copy the repairs array
             repairsCopy.forEach((item, index) => {
                 if(item._id === res.modifiedItem._id) { //Search for the changed repair

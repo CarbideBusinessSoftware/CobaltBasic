@@ -15,18 +15,18 @@ param handleLogout: a function to handle all of the logic when someone signs out
 returns a sortable table containing all current repairs in progress.*/
 function RepairsTable({equipment, repairs, setRepairs, currentUser, loggedIn, setLoggedIn, handleLogout}) {
     //Generates all of the rows using the repairs array
-    const displayTableData = repairs.map((action, index) => {
-        if(action.Approved) {
+    const displayTableData = repairs.map((action, index) => {   //action represents each repair in the repairs array
+        if(action.Approved) {   //If the current action is approved, create a table row for the Repairs Table 
             return (
                 <RepairsTableRow key = {index + "row"} action = {action} index = {index} equipment = {equipment} repairs = {repairs} 
                     setRepairs = {setRepairs} currentUser = {currentUser} loggedIn = {loggedIn} setLoggedIn = {setLoggedIn} 
                     handleLogout = {handleLogout} approved = {true}/>
             )
-        } else {
+        } else {    //If the repair has not been approved yet, don't display it in this table
             return null;
         } 
     });
-    return(
+    return( //Return the RepairsTable React Component
         <Table hover>
             <thead><tr>
                 <th>ID<SortTable data = {repairs} setData = {setRepairs} column = "Machine_ID"/></th>
