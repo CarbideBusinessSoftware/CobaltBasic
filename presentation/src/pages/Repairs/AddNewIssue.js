@@ -74,11 +74,21 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
     });
 
     let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;   //if spinner is true, then display a blue spinner, nothing otherwise
+    //The following ternaries allow two different modals to exist, one that automatically opens when the app is first opened and one that is on 
+    //the repairs page that can be opened by a button.
+    let displayButton = setRepairToggle ?   //No button should exist on the home page, but we want it on the repairs page
+        null
+        : <Button color = "primary" onClick = {toggle} block>Add New Repair Request</Button>;
+    
+    let usedToggle = setRepairToggle ? setRepairToggle : toggle;    //setRepairToggle is the open once at first and closed until reboot of app. Toggle is called by button presses.
+    let usedIsOpen = setRepairToggle ? startUpOpen : modal;         //startUpOpen tells the modal to open immediately. 
+
     //if the setRepairToggle property is defined, return a modal that begins open and no button.
-    if(setRepairToggle) {
-        return (
-            <Modal isOpen = {startUpOpen} className = "modelform" toggle = {setRepairToggle}>
-                <ModalHeader key = "addhead" toggle = {setRepairToggle}>Add New Repair Request</ModalHeader>
+    return (
+        <>
+            {displayButton}
+            <Modal isOpen = {usedIsOpen} className = "modelform" toggle = {usedToggle}>
+                <ModalHeader key = "addhead" toggle = {usedToggle}>Add New Repair Request</ModalHeader>
                 <ModalBody><Form onSubmit = {handleSubmit}>
                     <FormGroup>
                         <Label for = "machineID">Machine ID</Label>
@@ -102,39 +112,8 @@ function AddNewIssue({equipment, repairs, setRepairs, startUpOpen, setRepairTogg
                     <FormGroup>{displaySpinner}</FormGroup>
                 </Form></ModalBody>
             </Modal>
-        )
-    } else {    //if setRepairToggle is not defined, then return a modal that starts closed as well as a button that can open it
-        return(
-            <div className = "addrepair">
-                <Button color = "primary" onClick = {toggle} block>Add New Repair Request</Button>
-                <Modal isOpen = {modal} className = "modelform" toggle = {toggle}>
-                    <ModalHeader key = "addhead" toggle = {toggle}>Add New Repair Request</ModalHeader>
-                    <ModalBody><Form onSubmit = {handleSubmit}>
-                        <FormGroup>
-                            <Label for = "machineID">Machine ID</Label>
-                            <Input type = "select" placeholder = "Machine ID" id = "machineID" value = {machineID}
-                            required aria-required = "true" onChange = {({target}) => setID(target.value)}>
-                                <option value = "">--Select a Machine ID --</option>
-                                {displayEquipmentOptions}
-                            </Input>
-                        </FormGroup>
-                        <FormGroup>
-                            <Label for = "problem">Problem description</Label>
-                            <Input type = "textarea" placeholder = "Problem" id = "problem" 
-                                value = {problem} required onChange = {({target}) => setProblem(target.value)}/>
-                        </FormGroup>
-                        <FormGroup>
-                            <Label for = "submitter">Submitted by</Label>
-                            <Input type = "text" placeholder = "Submitted by" id = "submitter" 
-                                value = {submitter} required onChange = {({target}) => setSubmitter(target.value)}/>
-                        </FormGroup>
-                        <FormGroup><Button color = "primary" type = "submit" block>Add Repair Request</Button></FormGroup>
-                        <FormGroup>{displaySpinner}</FormGroup>
-                    </Form></ModalBody>
-                </Modal>
-            </div>
-        );
-    }
+        </>
+    )
 }
 
 export default AddNewIssue;
