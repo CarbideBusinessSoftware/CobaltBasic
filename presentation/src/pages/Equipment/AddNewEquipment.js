@@ -1,8 +1,9 @@
 import React, {useState} from "react";
 import {Alert, Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button} from "reactstrap";
 import "../../stylesheets/form.css";
+import "../../stylesheets/PriorityWigit.css";
 
-function AddNewEquipment({equipmentList, setEquipment}) {
+function AddNewEquipment({equipmentList, setEquipment, widget}) {
     const [machineID, setID] = useState("");
     const [serial, setSerial] = useState("");
     const [manufacturer, setManufacturer] = useState("");
@@ -66,9 +67,13 @@ function AddNewEquipment({equipmentList, setEquipment}) {
         }).then(() => closeForm());
     }
 
+    let renderButton = widget ? 
+        <Button className = "widget-button" color = "primary" block onClick = {toggle}>Add New Equipment</Button>
+        : <Button color = "primary" block onClick = {toggle}>Add New Equipment</Button>;
+
     return(
         <div className = "addequipment">
-            <Button color = "primary" block onClick = {toggle}>Add New Equipment</Button>
+            {renderButton}
             <Modal isOpen = {modal} className = "modalform" toggle = {toggle}>
                 <ModalHeader key = "addhead" toggle = {toggle}>Add New Equipment</ModalHeader>
                 <ModalBody><Form onSubmit = {handleSubmit}>

@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Alert, Modal, ModalHeader, ModalBody, Form, FormGroup, Label, Input, Button, Spinner} from "reactstrap";
 
-function AddNewUser({users, setUsers}) {
+function AddNewUser({users, setUsers, widget}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [passwordConfirm, setConfirm] = useState("");
@@ -72,11 +72,15 @@ function AddNewUser({users, setUsers}) {
         }
     }
 
+    let renderButton = widget ? 
+        <Button className = "widget-button" color = "primary" onClick = {toggle} block>Add New User</Button>
+        : <Button color = "primary" onClick = {toggle} block>Add New User</Button>;
+
     let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;
 
     return (
         <div>
-            <Button color = "primary" onClick = {toggle} block>Add New User</Button>
+            {renderButton}
             <Modal isOpen = {modal} className = "modelform" toggle = {toggle}>
                 <ModalHeader key = "addhead" toggle = {toggle}>Add New User</ModalHeader>
                 <ModalBody><Form onSubmit = {handleSubmit}>

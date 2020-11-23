@@ -10,11 +10,11 @@ function Home({users, setUsers, currentUser, equipment, setEquipment, repairs, s
 
 
   let displayAddUserWidgit = currentUser.Priority === 1 ? 
-    <AddNewUser users = {users} setUsers = {setUsers} widgit = {true}/>
+    <AddNewUser users = {users} setUsers = {setUsers} widget = {true}/>
     : <div>Login as admin to add users</div>
 
   let displayAddEquipmentWidgit = currentUser.Priority === 1 ? 
-    <AddNewEquipment equipmentList = {equipment} setEquipment = {setEquipment} widgit = {true}/>
+    <AddNewEquipment equipmentList = {equipment} setEquipment = {setEquipment} widget = {true}/>
     : <div>Login as admin to add equipment</div>
 
   return (
