@@ -10,7 +10,7 @@ function UsersTableRow({index, item, users, setUsers, currentUser}) {
 
     let details;
     if(viewDetails && item._id !== currentUser._id) {
-        details = <tr key = {index + "detailsNotYou"}>
+        details = <tr className = "details-row" key = {index + "detailsNotYou"}>
             <td colSpan = "3">
                 <div className = "details">
                     <UpdatePhone user = {item} users = {users} setUsers = {setUsers}/>
@@ -21,7 +21,7 @@ function UsersTableRow({index, item, users, setUsers, currentUser}) {
             </td>
         </tr>
     } else if(viewDetails) {
-        details = <tr key = {index + "detailsAboutYou"}>
+        details = <tr className = "details-row" key = {index + "detailsAboutYou"}>
             <td colSpan = "3">
                 <div className = "details">
                     <UpdatePhone user = {item} users = {users} setUsers = {setUsers}/>

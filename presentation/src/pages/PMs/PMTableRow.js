@@ -10,7 +10,7 @@ function PMTableRow({action, equipment, prevent, setPrevent, currentUser}) {
 
     let details;
     if(viewDetails && (currentUser.Priority === 1 || currentUser.Priority === 0)) {
-        details = <tr>
+        details = <tr className = "details-row">
             <td colSpan = "3">
                 <div className = "details">
                     <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>
@@ -22,7 +22,7 @@ function PMTableRow({action, equipment, prevent, setPrevent, currentUser}) {
             </td>
         </tr>
     } else if(viewDetails) {
-        details = <tr>
+        details = <tr className = "details-row">
             <td colSpan = "3">
                 <div className = "details">
                     <ViewTasks key = {action._id} PMSet = {action.PM_Items}/>

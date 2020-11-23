@@ -9,7 +9,7 @@ function EquipmentTableRow({equipment, index, equipmentList, setEquipment, curre
 
     let details;   //If turned off, will be undefined 
     if(viewDetails && currentUser.Priority === 1) {   //Includes buttons to edit/delete equipment as well as view history
-        details = <tr>
+        details = <tr className = "details-row">
             <td colSpan = "8">
                 <div className = "details">
                     <ViewHistory equipmentItem = {equipment} key = {index}/>          
@@ -19,7 +19,7 @@ function EquipmentTableRow({equipment, index, equipmentList, setEquipment, curre
             </td>
         </tr>
     } else if(viewDetails && currentUser.Priority === 0) {
-        details = <tr>
+        details = <tr className = "details-row">
             <td colSpan = "8">
                 <div className = "details">
                     <ViewHistory equipmentItem = {equipment}/>          
