@@ -9,23 +9,33 @@ import '../../stylesheets/pagecontent.css';
 function Home({users, setUsers, currentUser, equipment, setEquipment, repairs, setRepairs, repairModal, setRepairToggle}) {
 
 
-  let displayAddUserWidgit = currentUser.Priority === 1 ? <AddNewUser users = {users} setUsers = {setUsers}/>
+  let displayAddUserWidgit = currentUser.Priority === 1 ? 
+    <AddNewUser users = {users} setUsers = {setUsers} widgit = {true}/>
     : <div>Login as admin to add users</div>
 
-  let displayAddEquipmentWidgit = currentUser.Priority === 1 ? <AddNewEquipment equipmentList = {equipment} setEquipment = {setEquipment}/>
+  let displayAddEquipmentWidgit = currentUser.Priority === 1 ? 
+    <AddNewEquipment equipmentList = {equipment} setEquipment = {setEquipment} widgit = {true}/>
     : <div>Login as admin to add equipment</div>
 
   return (
     <div className = "pagecontent">
       <AddNewIssue repairs = {repairs} setRepairs = {setRepairs} equipment = {equipment} 
         startUpOpen = {repairModal} setRepairToggle = {setRepairToggle}/>
-      <CardDeck className = "CardDeck">
-        <Card><PriorityWigit type = "Repairs"/></Card>
-        <Card><PriorityWigit type = "Preventative Maintenance"/></Card>
+      <CardDeck className = "home-card-deck">
+        <Card className = "repair-card mr-0">
+          <PriorityWigit type = "Repairs"/>
+        </Card>
+        <Card className = "pm-card m-0">
+          <PriorityWigit type = "PMs"/>
+        </Card>
       </CardDeck>
-      <CardDeck className = "CardDeck">
-        <Card>{displayAddEquipmentWidgit}</Card>
-        <Card>{displayAddUserWidgit}</Card>
+      <CardDeck className = "home-card-deck">
+        <Card className = "card-left mr-0">
+          {displayAddEquipmentWidgit}
+        </Card>
+        <Card className = "card-right m-0">
+          {displayAddUserWidgit}
+        </Card>
       </CardDeck>
     </div>
   );

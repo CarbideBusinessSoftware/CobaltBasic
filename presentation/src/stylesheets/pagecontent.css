@@ -8,6 +8,10 @@
     background-color: #E9E1D0;
 }
 
+.home-card-deck {
+    min-height: 50vh;
+}
+
 .btn-primary,
 .btn-primary:focus, 
 .btn-primary:active, 

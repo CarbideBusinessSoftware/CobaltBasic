@@ -19,7 +19,7 @@ function PriorityWigit({type}) {
   let displayPriority;
   if(type === "Repairs") {
     displayPriority = priorities.sort((a, b) => b.Priority - a.Priority).map((action, index) => {
-      if(index < 3) {
+      if(index < 5) {
         let date = `Date Submitted: ${displayDate(action.Date_Submitted)}`;
         let work = `${action.Machine_ID}: ${action.Problem}` 
         return (
@@ -36,7 +36,7 @@ function PriorityWigit({type}) {
     });
   } else {
     displayPriority = priorities.sort((a, b) => a.Date_Scheduled - b.Date_Scheduled).map((action, index) => {
-      if(index < 3) {
+      if(index < 5) {
         let date = `Scheduled for ${displayDate(action.Date_Scheduled)}`;
         let work = `${action.Machine_ID}: ${action.PM_Items}`;
         return (
@@ -56,7 +56,9 @@ function PriorityWigit({type}) {
   return (
     <div className="Priority">
         <CardHeader>
-          {type}: {priorities.length} Items
+          <h3 className = "priority-header-content">
+            {priorities.length} {type}
+          </h3>
         </CardHeader>
         <CardBody>
           <ListGroup>
