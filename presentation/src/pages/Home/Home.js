@@ -29,7 +29,7 @@ function Home({users, setUsers, currentUser, equipment, setEquipment, repairs, s
           <PriorityWigit type = "PMs"/>
         </Card>
       </CardDeck>
-      <CardDeck className = "home-card-deck">
+      <CardDeck className = "home-card-button-deck">
         <Card className = "card-left mr-0">
           {displayAddEquipmentWidgit}
         </Card>

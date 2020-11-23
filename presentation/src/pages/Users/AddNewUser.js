@@ -73,7 +73,7 @@ function AddNewUser({users, setUsers, widget}) {
     }
 
     let renderButton = widget ? 
-        <Button className = "widget-button" color = "primary" onClick = {toggle} block>Add New User</Button>
+        <Button className = "widget-button m-0" color = "primary" onClick = {toggle} block>Add New User</Button>
         : <Button color = "primary" onClick = {toggle} block>Add New User</Button>;
 
     let displaySpinner = (spinner) ? <Spinner color = "primary"/> : null;

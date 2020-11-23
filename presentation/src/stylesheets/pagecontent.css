@@ -9,7 +9,12 @@
 }
 
 .home-card-deck {
-    min-height: 50vh;
+    min-height: 85vh;
+    margin-right: 0%;
+}
+.home-card-button-deck {
+    min-height: 14.5vh;
+    margin-right: 0%;
 }
 
 .btn-primary,

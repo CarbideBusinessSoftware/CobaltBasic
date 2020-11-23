@@ -68,7 +68,7 @@ function AddNewEquipment({equipmentList, setEquipment, widget}) {
     }
 
     let renderButton = widget ? 
-        <Button className = "widget-button" color = "primary" block onClick = {toggle}>Add New Equipment</Button>
+        <Button className = "widget-button mr-0" color = "primary" block onClick = {toggle}>Add New Equipment</Button>
         : <Button color = "primary" block onClick = {toggle}>Add New Equipment</Button>;
 
     return(
