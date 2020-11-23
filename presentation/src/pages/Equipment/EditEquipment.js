@@ -68,9 +68,9 @@ function EditEquipment({equipment, equipmentList, setEquipment}) {
                     </FormGroup>
                     <Label>Machine Priority</Label>
                     <FormGroup inline>
-                            <Label className = "left-label">Low</Label>
-                            <Label className = "left-label">Medium</Label>
-                            <Label className = "right-label">High</Label>
+                            <Label className = "label">Low</Label>
+                            <Label className = "label">Medium</Label>
+                            <Label className = "label">High</Label>
                         </FormGroup>
                     <FormGroup>
                         <FormGroup check inline className = "radio-button">
@@ -97,7 +97,7 @@ function EditEquipment({equipment, equipmentList, setEquipment}) {
                                 4
                             </Label>
                         </FormGroup>
-                        <FormGroup check inline>
+                        <FormGroup check inline className = "radio-button">
                             <Label check>
                                 <Input type = "radio" name = "radio1" required onChange = {() => setPriority(5)} checked = {priority === 5}/>
                                 5
