@@ -38,7 +38,17 @@ function PriorityWigit({type}) {
     displayPriority = priorities.sort((a, b) => new Date(a.Date_Scheduled) - new Date(b.Date_Scheduled)).map((action, index) => {
       if(index < 5) {
         let date = `Scheduled for ${displayDate(action.Date_Scheduled)}`;
-        let work = `${action.Machine_ID}: ${action.PM_Items}`;
+        let PMItems = action.PM_Items.map((step, index) => {
+          if(index === 0) {
+            return `${step}`;
+          } else if (index === action.PM_Items.length -1) {
+            return ` ${step}.`;
+          } else {
+            return ` ${step}`;
+          }
+           
+        });
+        let work = `${action.Machine_ID}: ${PMItems}`;
         return (
           <ListGroupItem key={action._id}>
             <ul>
