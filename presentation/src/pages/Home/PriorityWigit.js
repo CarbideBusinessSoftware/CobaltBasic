@@ -35,7 +35,7 @@ function PriorityWigit({type}) {
       }
     });
   } else {
-    displayPriority = priorities.sort((a, b) => a.Date_Scheduled - b.Date_Scheduled).map((action, index) => {
+    displayPriority = priorities.sort((a, b) => new Date(a.Date_Scheduled) - new Date(b.Date_Scheduled)).map((action, index) => {
       if(index < 5) {
         let date = `Scheduled for ${displayDate(action.Date_Scheduled)}`;
         let work = `${action.Machine_ID}: ${action.PM_Items}`;
