@@ -27,8 +27,8 @@ function Equipment({equipment, setEquipment, currentUser, loggedIn, setLoggedIn,
     <div className = "pagecontent">
       {forceLogin}
       {displayAddEquipBtn}
-      <CardDeck>
-        <Card>
+      <CardDeck className = "mr-0">
+        <Card className = "mr-0">
           <EquipmentTable equipmentList = {equipment} setEquipment = {setEquipment} currentUser = {currentUser}/>
         </Card>
       </CardDeck>

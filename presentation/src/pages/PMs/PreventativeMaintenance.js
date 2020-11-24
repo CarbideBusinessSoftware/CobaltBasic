@@ -17,8 +17,8 @@ function PreventativeMaintenance({equipment, setEquipment, currentUser}) {
     return (
     <div className="pagecontent">
       {displayAddBtn}
-      <CardDeck>
-        <Card>
+      <CardDeck className = "mr-0">
+        <Card className = "mr-0">
           <MaintenanceTable prevent = {prevent} setPrevent = {setPrevent} equipment = {equipment} 
             setEquipment = {setEquipment} currentUser = {currentUser}/>
         </Card>

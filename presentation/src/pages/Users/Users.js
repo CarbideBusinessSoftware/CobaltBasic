@@ -19,8 +19,10 @@ function Users({users, setUsers, currentUser, setCurrentUser, loggedIn, setLogge
     <div className="pagecontent">
       {forceLogin}
       {displayAddUserBtn}
-      <CardDeck>
-        <Card>{displayTable}</Card>
+      <CardDeck className = "mr-0">
+        <Card className = "mr-0">
+          {displayTable}
+        </Card>
       </CardDeck>
     </div>
   );
