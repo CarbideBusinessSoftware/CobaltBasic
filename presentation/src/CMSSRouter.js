@@ -30,7 +30,13 @@ const CMSSRouter = () => {
     const getUserInfo = () => {
         if(getToken()) {
             fetch(`${process.env.REACT_APP_API_URL}/api/users/id/${getToken()}`)
-            .then(response => response.json()).then(userInfo => setCurrentUser(userInfo));
+            .then(response => response.json()).then(res => {
+                if(res.error) {
+                    handleLogout();
+                } else {
+                    setCurrentUser(res);
+                }
+            });
         }
     }
 
