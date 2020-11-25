@@ -10,11 +10,11 @@ const {getUsers, getUserById, getUserByUsername, addUser, updateUser, updateUser
 //Get all users router. Returns an array of user objects.
 router.get('/', async function(req, res) {  //req needs to be there despite not being used so we can access res
     try {
-        const users = await getUsers();
-        res.send(users);
-    } catch(err) {
-        console.log(err);
-        res.status(500).send('Internal Server Issue, check logs');
+        const users = await getUsers(); //Data access layer function getUsers returns all users in the database in an array
+        res.send(users);    //If successful, send that array to the frontend.
+    } catch(err) {  //Bad user request isn't possible with this route since it has no input
+        console.log(err);   //Log detailed error message on server log.
+        res.status(500).send('Internal Server Issue, check logs');  //Send 500 level error to frontend.
     }
 });
 
@@ -90,47 +90,61 @@ router.post('/login', async function(req, res) {
         res.status(500).send('Internal Server Issue, check logs');
     }
 });
-
-router.post('/register', function(req, res) {
+/* Register a New User Post Router
+Takes in all user information, especially a username and password to create a new account.
+Before using this route, use the get User by Username to confirm whether a username is already taken.
+If the username isn't taken, call this route.*/
+router.post('/register', function(req, res) {   //serverRootURI/api/users/register
     try {
-        const saltRounds = +salt;
-        let body = req.body;
-        const myPlainTextPassword = body.Password;
-        bcrypt.genSalt(saltRounds, function(err, salt) {
-            if(err) { throw err; }
-            bcrypt.hash(myPlainTextPassword, salt, async function(err, hash) {
-                if(err) { throw err; }
-                body.Password = hash;
-                const user = await addUser(body);
-                res.send(user);
+        const saltRounds = +salt;   //Plus sign turns string from .env file into number. 
+        let body = req.body;    //grab the body request
+        const myPlainTextPassword = body.Password;  //grab the password as the user typed it in
+        bcrypt.genSalt(saltRounds, function(err, salt) {    //Use bcrypt to generate the salt
+            if(err) { //If bcrypt generate salt function doesn't work
+                throw err; //Escape the try section and notify the frontend using the catch below.
+            }
+            bcrypt.hash(myPlainTextPassword, salt, async function(err, hash) {  //encrypt the password. Async needed to use addUser from data access layer
+                if(err) { throw err; }  //If an error occurs when hashing the password, use catch section to notify frontend
+                body.Password = hash;   //Reassign the password to the encrypted password.
+                const user = await addUser(body);   //Use Data access layer to add the user with the password encrypted.
+                res.send(user); //Send the result (an object containing the user object) of addUser to the frontend.
             });
         });
-    } catch(err) {
-        if(err.error) {
-            res.status(400).send(err);
-        } else {
-            console.log(err);
-            res.status(500).send('Internal Server Issue, check logs')
+    } catch(err) {  //If something went wrong
+        if(err.error) { //If one of the error conditions (bad request errors) caught by the addUser function is found
+            res.status(400).send(err);  //Send a bad request message to the frontend.
+        } else {    //If genSalt, hash, or addUser functions don't work because of bad code
+            console.log(err);   //Print out the detailed error message to server console.
+            res.status(500).send('Internal Server Issue, check logs');  //Send brief message to frontend. Hopefully this error shouldn't be seen by end user.
         }
     }
 });
 
 //Put router
-router.put('/:id', async function(req, res) {
+/* Replace the current user object with a new user object.
+Should only be used when all values you don't want to change are available to include, since all items not included will be removed.
+The password should be included, but shouldn't be changed at all since it needs to stay encrypted.
+This replace functionality is due to how the updateUser function is written. Ideal for restructuring User data.*/
+router.put('/:id', async function(req, res) {   //tag id at the end of the URI: ServerRoot/api/users/typeIdHere
     try {
-        const updatedUser = await updateUser(req.params.id, req.body);
-        res.send(updatedUser);
-    } catch(err) {
-        if(err.error) {
-            res.status(400).send(err);
-        } else {
-            console.log(err);
-            res.status(500).send("Internal Server issue, check logs");
+        const updatedUser = await updateUser(req.params.id, req.body);  //req.params.id allows us to pull id out of URI.
+        res.send(updatedUser);  //If successful replace, send object containing the updated user object.
+    } catch(err) {  //If something went wrong
+        if(err.error) { //If the error was a user input error specifically caught by updatedUser function
+            res.status(400).send(err);  //Send a bad request message back to frontend
+        } else {    //If error was caused by bad code.
+            console.log(err);   //Write detailed error message to the server's console.
+            res.status(500).send("Internal Server issue, check logs");  //Send error message to frontend. Hopefully shouldn't been seen by end user, mainly for debugging during development.
         }
     }
 });
 
-//Patch router
+//Patch routers
+/* Non-password patch router.
+Originally only used to patch/edit a user's priority level, this patch route
+should be used to edit every type of value except for passwords (passwords need to be encrypted).
+Request's body only needs to include the values to change. All left out values will remain the same.
+Ideal for when changing a single key value. */
 router.patch('/priority/:id', async function(req, res) {
     try {
         const updatedUserValues = await updateUserValues(req.params.id, req.body);
@@ -145,44 +159,51 @@ router.patch('/priority/:id', async function(req, res) {
     }
 });
 
-//Patch router
-router.patch('/password/:id', async function(req, res) {
+/* Password only patch router.
+Should only be used to change the password, no other values. Passwords should only be changed using this route.
+Takes the new unencrypted password from the request and encrypts it before sending the edit change to the Database.*/
+router.patch('/password/:id', async function(req, res) {    //Pull the id from the URI
     try {
-        const saltRounds = +salt;
-        let body = req.body;
-        const myPlainTextPassword = body.Password;
+        const saltRounds = +salt;   //Turn salt rounds string into a number
+        let body = req.body;    //Grab the request object
+        const myPlainTextPassword = body.Password;  //grab the unencrypted password from the request object
         let updatedUserValues;
-        bcrypt.genSalt(saltRounds, function(err, salt) {
-            if(err) { throw err; }
-            bcrypt.hash(myPlainTextPassword, salt, async function(err, hash) {
-                if(err) {throw err; }
-                body.Password = hash;
-                updatedUserValues = await updateUserValues(req.params.id, req.body);
-                res.send(updatedUserValues);
+        bcrypt.genSalt(saltRounds, function(err, salt) {    //Generate the salt needed to encrypt the password
+            if(err) {   //If the genSalt function fails
+                throw err; //Skip to the catch portion of the code to send a 500 error.
+            }
+            bcrypt.hash(myPlainTextPassword, salt, async function(err, hash) {  //Encrypt the password using the salt
+                if(err) {   //If the hash function fails
+                    throw err;  //Skip to the catch portion of the code to send a 500 error.
+                }
+                body.Password = hash;   //Reassign the password the encrypted value.
+                updatedUserValues = await updateUserValues(req.params.id, req.body);    //Send the object with encrypted password to the data access layer 
+                res.send(updatedUserValues);    //If successful, send updated encrypted value
             })
         });
-
-    } catch(err) {
-        if(err.error) {
-            res.status(400).send(err);
-        } else {
-            console.log(err);
-            res.status(500).send("Internal Server issue, check logs");
+    } catch(err) {  //If something went wrong
+        if(err.error) { //If the error came from the updatedUserValues finding a bad request
+            res.status(400).send(err);  //Send a 400 level bad request level
+        } else {    //If an unforseen error came from updatedUserValues, genSalt, or hash functions
+            console.log(err);   //Print out detailed error description to server console.
+            res.status(500).send("Internal Server issue, check logs");  //Send front end brief message to view the server's console. Hopefully this doesn't happen during user experience.
         }
     }
 });
 
 //Delete router
-router.delete('/:id', async function(req, res) {
-    try {
+/* Takes only an id to remove a user. Limit access of this functionality to admins on frontend.
+No request body in delete request.*/
+router.delete('/:id', async function(req, res) {    //Grab the request's id through the URI.
+    try {   //Attempt to remove a user from the database using the Data Access Layer function userRemoved
         const userRemoved = await deleteUser(req.params.id);
-        res.send(userRemoved);
-    } catch(err) {
-        if(err.error) {
-            res.status(400).send(err);
-        } else {
-            console.log(err);
-            res.status(500).send("Internal Server issue, check logs");
+        res.send(userRemoved);  //Send result to frontend
+    } catch(err) {  //If something went wrong
+        if(err.error) { //If bad request error (id not found in database)
+            res.status(400).send(err);  //Notify the frontend.
+        } else {    //If the error isn't end user generated
+            console.log(err);   //Log the error on the server console.
+            res.status(500).send("Internal Server issue, check logs");  //Notify the frontend with a 500 level error.
         }
     }
 });
